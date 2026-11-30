@@ -24,7 +24,8 @@ body {
   color: white;
 }
 
-.title-bar h1 {
+.title-bar h1,
+.title-bar h2 {
   align-self: center;
   margin: 0;
   padding: 3px 0;
@@ -48,16 +49,46 @@ body {
 }
 
 .workspace {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 16px;
   box-sizing: border-box;
-  min-height: 58vh;
+  min-height: max(18rem, 72vh);
   padding: clamp(12px, 3vw, 32px);
   border: 1px solid black;
   border-top: 0;
   background: white;
+}
+
+.dove-window {
+  position: absolute;
+  inset: clamp(6px, 1.6vw, 20px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 3px;
+  border: 1px solid black;
+  background: silver;
+  box-shadow: inset 1px 1px white, inset -1px -1px gray, 2px 2px #555;
+}
+
+.dove-window iframe {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid black;
+  border-top: 0;
+  background: white;
+}
+
+.desktop-shortcut {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
 }
 
 figure {

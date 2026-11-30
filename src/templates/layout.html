@@ -3,25 +3,30 @@
 
 <head>
   <title>{% block title %}{% endblock %}</title>
-  <link rel="stylesheet" href="/static/main.css">
+  {% set retro = request.args.get("theme") == "retro" %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='retro.css' if retro else 'main.css') }}">
 </head>
 
 <body>
-  <h1> DOVE --- Lähdeviitteiden hallintajärjestelmä</h1>
+  <div class="window active">
+    <header class="title-bar">
+      <h1 class="title-bar-text">DOVE --- Lähdeviitteiden hallintajärjestelmä</h1>
+    </header>
 
-  <p>
-    <a href="/">Front Page</a> |
-    <a href="/add_reference">Add a book reference</a> |
- </p>
+    <div class="window-body">
+      <p>
+        <a href="/">Front Page</a> |
+        <a href="/add_reference">Add a book reference</a> |
+     </p>
+      {% block content %}
 
-  {% for message in get_flashed_messages() %}
-  <div class="info">
-    {{ message }}
+     {% for message in get_flashed_messages() %}
+     <div class="info">
+       {{ message }}
+     </div>
+      {% endfor %}
+      {% endblock %}
+    </div>
   </div>
-  {% endfor %}
-
-  {% block content %}{% endblock %}  
 </body>
-
-</html>
-

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DOVE Desktop</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='desktop.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dove.css') }}">
 </head>
 <body>
   <main class="program-manager" aria-labelledby="window-title">
@@ -18,32 +19,22 @@
     <div class="workspace">
       <figure>
         <a class="desktop-shortcut" href="{{ url_for('desktop', app='dove') }}">
-          <img src="{{ url_for('static', filename='icons/dove.svg') }}" alt="" width="64" height="64" draggable="false">
+          <img src="{{ url_for('static', filename='icons/dove.svg') }}" alt="" width="64" height="64" draggable="true">
           <span>DOVE</span>
         </a>
       </figure>
       <figure>
-        <img src="{{ url_for('static', filename='icons/trash-empty.svg') }}" alt="" width="58" height="64" draggable="false">
+        <img src="{{ url_for('static', filename='icons/trash-empty.svg') }}" alt="" width="58" height="64" draggable="true">
         <figcaption>Trashcan</figcaption>
       </figure>
-    {% if request.args.get('app') == 'dove' %}
-    <section class="dove-window" aria-labelledby="dove-title">
-        <header class="title-bar">
-            <span class="caption-box" aria-hidden="true">−</span>
-            <h2 id="dove-title">DOVE-viitekirjasto</h2>
-            <span class="caption-controls" aria-hidden="true">
-              <span class="caption-box">▾</span><span class="caption-box">▴</span>
-            </span>
-          </header>
-  
-      <iframe name="dove-content"
-              title="DOVE-viitekirjasto"
-              src="{{ url_for('index') }}"></iframe>
-    </section>
-    {% endif %}
+      {% if request.args.get('app') == 'dove' %}
+      <div class="dove-window">
+        <iframe name="dove-content"
+                title="DOVE – Viitekirjasto"
+                src="{{ url_for('index') }}"></iframe>
+      </div>
+      {% endif %}
     </div>
   </main>
-
-
 </body>
 </html>

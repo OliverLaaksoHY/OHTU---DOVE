@@ -1,32 +1,28 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="{% block lang %}en{% endblock %}">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %}</title>
-  {% set retro = request.args.get("theme") == "retro" %}
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='retro.css' if retro else 'main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dove.css') }}">
 </head>
-
-<body>
-  <div class="window active">
-    <header class="title-bar">
-      <h1 class="title-bar-text">DOVE --- Lähdeviitteiden hallintajärjestelmä</h1>
-    </header>
-
-    <div class="window-body">
-      <p>
-        <a href="/">Front Page</a> |
-        <a href="/add_reference">Add a book reference</a> |
-     </p>
-      {% block content %}
-
-     {% for message in get_flashed_messages() %}
-     <div class="info">
-       {{ message }}
-     </div>
-      {% endfor %}
-      {% endblock %}
-    </div>
-  </div>
+<body class="dove-app">
+  <header class="dove-title-bar">
+    <span aria-hidden="true">−</span>
+    <h1 lang="fi">DOVE – Viitekirjasto</h1>
+    <span aria-hidden="true">▾ ▴</span>
+  </header>
+  <main class="dove-body">
+    {% block navigation %}
+      <nav aria-label="Library">
+        <a href="{{ url_for('index') }}">Front Page</a> |
+        <a href="{{ url_for('add_reference') }}">Add a book reference</a>
+      </nav>
+    {% endblock %}
+    {% for message in get_flashed_messages() %}
+      <p class="info" role="alert">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
 </body>
+</html>

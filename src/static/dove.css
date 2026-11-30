@@ -1,0 +1,131 @@
+/* DOVE-ikkuna Program Managerin työalueella. */
+.dove-window {
+  grid-template-rows: minmax(0, 1fr);
+  padding: 4px;
+  background: #c0c0c0;
+  box-shadow: inset 2px 2px white, inset -2px -2px #808080, 2px 2px #000;
+}
+
+.dove-window iframe {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #404040;
+}
+
+/* Yhteinen tyyli viitekirjastolle ja sen lomakkeille. */
+.dove-app {
+  --silver: #c0c0c0;
+  --navy: #000080;
+  --raised: inset 1px 1px #fff, inset -1px -1px #555;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--silver);
+  color: #111;
+  font: 1rem/1.4 "MS Sans Serif", Tahoma, sans-serif;
+}
+
+.dove-title-bar {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: stretch;
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+}
+
+.dove-title-bar h1 {
+  margin: 0;
+  padding: .15rem;
+  font-size: 1.15rem;
+}
+
+.dove-title-bar span,
+.dove-actions a,
+.dove-app button,
+.dove-app input[type="submit"],
+.reference-list th {
+  border: 1px solid #444;
+  background: var(--silver);
+  color: #111;
+  box-shadow: var(--raised);
+}
+
+.dove-title-bar span {
+  align-content: center;
+  font-weight: bold;
+}
+
+.dove-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .75rem;
+  padding: clamp(.5rem, 2vw, 1rem);
+}
+
+.dove-body > :is(p, h2, pre) {
+  margin: 0;
+}
+
+.reference-list {
+  flex: 1;
+  background: #fff;
+  border: 2px solid;
+  border-color: #555 #fff #fff #555;
+}
+
+.reference-list table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.reference-list th,
+.reference-list td {
+  padding: .3rem clamp(.3rem, 1vw, .75rem);
+  overflow-wrap: anywhere;
+}
+
+.reference-list th:last-child {
+  width: 5ch;
+}
+
+.reference-list td a {
+  display: block;
+  color: inherit;
+}
+
+.reference-list td a::before {
+  content: "📖" / "";
+  margin-right: .4em;
+}
+
+.reference-list tr:focus-within,
+.reference-list tbody tr:has(a):hover {
+  background: var(--navy);
+  color: white;
+}
+
+.dove-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.dove-actions a,
+.dove-app button,
+.dove-app input[type="submit"] {
+  padding: .35rem 1.25rem;
+  font: inherit;
+  text-decoration: none;
+}
+
+.dove-app :focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: -2px;
+}
+
+.dove-app pre {
+  overflow-x: auto;
+}

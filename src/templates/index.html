@@ -1,22 +1,33 @@
 {% extends "layout.html" %}
 
-{% block title %} DOVE --- Lähdeviitteiden hallintajärjestelmä {% endblock %}
+{% block lang %}fi{% endblock %}
+{% block title %}DOVE --- Lähdeviitteiden hallintajärjestelmä{% endblock %}
+{% block navigation %}{% endblock %}
 
 {% block content %}
-
-<h2>Welcome to DOVE - because Pooki is worth it</h2>
-<p>Hello Pooki!</p>
-
-<h2>References</h2>
-
-{% if references %}
-    <ul>
-    {% for reference in references %}
-        <li><a href="/reference/{{ reference.id }}">{{ reference.title }}</a> by {{ reference.author }} ({{ reference.year }})</li>
-    {% endfor %}
-    </ul>
-{% else %}
-    <p>No references found.</p>
-{% endif %}
-
+  <div class="reference-list">
+    <table aria-label="Lähdeviitteet">
+      <thead>
+        <tr>
+          <th scope="col">Teos</th>
+          <th scope="col">Tekijä</th>
+          <th scope="col">Vuosi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for reference in references %}
+          <tr>
+            <td><a href="{{ url_for('show_reference', reference_id=reference.id) }}">{{ reference.title }}</a></td>
+            <td>{{ reference.author }}</td>
+            <td>{{ reference.year }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="3">Ei tallennettuja viitteitä.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <footer class="dove-actions">
+    <a href="{{ url_for('add_reference') }}">Uusi viite</a>
+  </footer>
 {% endblock %}

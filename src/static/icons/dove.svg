@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- Three reference books on a wooden shelf, in the VGA palette. -->
+  <path fill="#000" d="M2 5h2V4h7v2h2V3h2V2h6v1h2v9h1V9h5v2h1v12h1v5h-2v2H4v-1H1V7h1z"/>
+  <path fill="#800000" d="M3 7h7v18H3z"/>
+  <path fill="#f55" d="M3 7h2v17H3z"/>
+  <path fill="#fff" d="M4 5h6v1H4z"/>
+  <path fill="#aaa" d="M10 6h2v17h-2z"/>
+  <path fill="#000080" d="M13 5h7v20h-7z"/>
+  <path fill="#55f" d="M13 5h2v19h-2z"/>
+  <path fill="#fff" d="M15 3h5v1h-5z"/>
+  <path fill="#aaa" d="M20 4h2v19h-2z"/>
+  <path fill="#008000" d="M23 12h5v13h-5z"/>
+  <path fill="#5f5" d="M23 12h1v12h-1z"/>
+  <path fill="#fff" d="M24 10h4v1h-4z"/>
+  <path fill="#ff5" d="M3 10h7v2H3zm0 10h7v1H3zm10-12h7v1h-7zm0 3h7v1h-7zm10 4h5v2h-5z"/>
+  <path fill="#a50" d="M2 25h27v3H4v-1H2z"/>
+  <path fill="#fa5" d="M2 25h27v1H2z"/>
+  <path fill="#555" d="M29 24h1v3h-1z"/>
+</svg>

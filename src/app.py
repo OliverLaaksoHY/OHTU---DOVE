@@ -45,6 +45,11 @@ def create_reference():
 
     return redirect("/")
 
+@app.route("/desktop")
+def desktop():
+    """Show the retro desktop prototype."""
+    return render_template("desktop.html")
+
 @app.route("/reference/<int:reference_id>")
 def show_reference(reference_id):
     """Render the detail page for one reference."""

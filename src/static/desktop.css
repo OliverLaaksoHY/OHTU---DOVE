@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  padding: clamp(12px, 5vw, 64px);
+  background: #008080;
+  color: #000;
+  font: bold 14px/1.2 "MS Sans Serif", Tahoma, sans-serif;
+}
+
+.program-manager {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 4px;
+  border: 1px solid black;
+  background: silver;
+  box-shadow: inset 1px 1px white, inset -1px -1px gray;
+}
+
+.title-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  border: 1px solid black;
+  background: #000080;
+  color: white;
+}
+
+.title-bar h1 {
+  align-self: center;
+  margin: 0;
+  padding: 3px 0;
+  font-size: 18px;
+  text-align: center;
+}
+
+.caption-controls {
+  display: flex;
+  justify-self: end;
+}
+
+.caption-box {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  background: silver;
+  color: black;
+  box-shadow: inset 1px 1px white, inset -1px -1px gray;
+  border-inline: 1px solid black;
+}
+
+.workspace {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 58vh;
+  padding: clamp(12px, 3vw, 32px);
+  border: 1px solid black;
+  border-top: 0;
+  background: white;
+}
+
+figure {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 80px;
+  margin: 0;
+}
+
+figure img {
+  image-rendering: pixelated;
+}
+
+figcaption {
+  padding: 1px 4px;
+  background: #fff;
+}

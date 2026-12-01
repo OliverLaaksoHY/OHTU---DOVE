@@ -55,7 +55,7 @@ body {
   align-content: flex-start;
   gap: 16px;
   box-sizing: border-box;
-  min-height: max(18rem, 72vh);
+  min-height: max(8rem, 72vh);
   padding: clamp(12px, 3vw, 32px);
   border: 1px solid black;
   border-top: 0;
@@ -64,7 +64,7 @@ body {
 
 .dove-window {
   position: absolute;
-  inset: clamp(6px, 1.6vw, 20px);
+  inset: clamp(100px, 1.6vw, 20px);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   padding: 3px;

@@ -1,7 +1,7 @@
 # OHTU---DOVE
 
 ## Link to OKD: 
-[App in OKD](https://route-ohjelmistotuotanto-lahiopetus-2026-14.ext.okd-cs-test-0.k8s.cs.helsinki.fi)
+[App in OKD](https://route-ohjelmistotuotanto-lahiopetus-2026-14.ext.okd-cs-test-0.k8s.cs.helsinki.fi/desktop)
 ## Team rules:
 [Team rules](https://github.com/OliverLaaksoHY/OHTU---DOVE/blob/main/pelisaannot.md)
 ## Product and sprint backlogs:
@@ -39,7 +39,7 @@ uv run python src/index.py
 ## 4. Access app
 
 ````bash
-Use browser to view http://127.0.0.1:5001
+Use browser to view http://127.0.0.1:5001/desktop
 ````
 
 ## 5. To run robot tests you additionally need to run

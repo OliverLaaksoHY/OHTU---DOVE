@@ -19,8 +19,8 @@ Open File Menu From Library And Reference Details
     Click    id=file-menu >> text=Viitekirjasto
     Click    text=Dune
     Click    text=File
-    Click    id=file-menu >> text=Uusi viite
-    Add Reference Page Should Be Open
+    Click    id=file-menu >> text=Viitekirjasto
+    Home Page Should Be Open
 
 Create Reference
     Go To Add Reference Page

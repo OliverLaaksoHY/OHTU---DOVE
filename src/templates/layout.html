@@ -1,27 +1,31 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="{% block lang %}en{% endblock %}">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %}</title>
-  <link rel="stylesheet" href="/static/main.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dove.css') }}">
 </head>
-
-<body>
-  <h1> DOVE --- Lähdeviitteiden hallintajärjestelmä</h1>
-
-  <p>
-    <a href="/">Front Page</a> |
-    <a href="/add_reference">Add a book reference</a> |
- </p>
-
-  {% for message in get_flashed_messages() %}
-  <div class="info">
-    {{ message }}
-  </div>
-  {% endfor %}
-
-  {% block content %}{% endblock %}  
+<body class="dove-app">
+  <header class="dove-title-bar">
+    <span aria-hidden="true">−</span>
+    <h1 lang="fi">DOVE – Viitekirjasto</h1>
+    <span aria-hidden="true">▾ ▴</span>
+  </header>
+  {% block navigation %}
+    <nav class="dove-menu-bar" aria-label="Päävalikko" lang="fi">
+      <button type="button" lang="en" popovertarget="file-menu"><u>F</u>ile</button>
+      <ul class="dove-menu" id="file-menu" popover>
+        <li><a href="{{ url_for('index') }}">Viitekirjasto</a></li>
+        <li><a href="{{ url_for('add_reference') }}">Uusi viite</a></li>
+      </ul>
+    </nav>
+  {% endblock %}
+  <main class="dove-body">
+    {% for message in get_flashed_messages() %}
+      <p class="info" role="alert">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
 </body>
-
 </html>
-

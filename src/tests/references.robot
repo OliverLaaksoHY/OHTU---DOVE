@@ -6,8 +6,21 @@ Test Setup      Reset Application And Go To Starting Page
 
 *** Test Cases ***
 Open Add Reference Page
-    Click  text=Add a book reference
+    Click  .dove-actions >> text=Uusi viite
     Add Reference Page Should Be Open
+
+Open File Menu From Library And Reference Details
+    Create Reference    Dune    Frank Herbert    1965
+    Go To    ${HOME_URL}
+    Click    text=File
+    Click    id=file-menu >> text=Uusi viite
+    Add Reference Page Should Be Open
+    Click    text=File
+    Click    id=file-menu >> text=Viitekirjasto
+    Click    text=Dune
+    Click    text=File
+    Click    id=file-menu >> text=Viitekirjasto
+    Home Page Should Be Open
 
 Create Reference
     Go To Add Reference Page
@@ -51,7 +64,7 @@ Edit Reference Saves Changes To The Selected Book
     Set Reference Year    1937
     Click    input[value="Update reference"]
     Home Page Should Be Open
-    Get Element Count    css=li a[href^="/reference/"]    ==    2
+    Get Element Count    css=tbody a[href^="/reference/"]    ==    2
 
     Click    text=The Hobbit
     Get Url    ==    ${book_url}
@@ -84,8 +97,8 @@ Remove Reference
     Get Text    body    *=    Are you sure you want to delete this reference?
     Click    input[name="delete"]
     Home Page Should Be Open
-    Get Element Count    css=li a[href^="/reference/"]    ==    0
-    Get Text    body    *=    No references found. 
+    Get Element Count    css=tbody a[href^="/reference/"]    ==    0
+    Get Text    body    *=    Ei tallennettuja viitteitä.
 
 View BibTeX Entry
     Create Reference    The Hobbit    J. R. R. Tolkien    1937

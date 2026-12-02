@@ -6,7 +6,20 @@ Test Setup      Reset Application And Go To Starting Page
 
 *** Test Cases ***
 Open Add Reference Page
-    Click  text=Uusi viite
+    Click  .dove-actions >> text=Uusi viite
+    Add Reference Page Should Be Open
+
+Open File Menu From Library And Reference Details
+    Create Reference    Dune    Frank Herbert    1965
+    Go To    ${HOME_URL}
+    Click    text=File
+    Click    id=file-menu >> text=Uusi viite
+    Add Reference Page Should Be Open
+    Click    text=File
+    Click    id=file-menu >> text=Viitekirjasto
+    Click    text=Dune
+    Click    text=File
+    Click    id=file-menu >> text=Uusi viite
     Add Reference Page Should Be Open
 
 Create Reference

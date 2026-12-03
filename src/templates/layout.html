@@ -19,6 +19,35 @@
         <li><a href="{{ url_for('index') }}">Viitekirjasto</a></li>
         <li><a href="{{ url_for('add_reference') }}">Uusi viite</a></li>
       </ul>
+      {% if request.endpoint == "index" %}
+        <button type="button" popovertarget="reference-filter">Suodatus</button>
+        <form class="dove-filter-popover" id="reference-filter" method="get"
+              action="{{ url_for('index') }}" popover>
+          <h2>Suodata viitteitä</h2>
+          <label for="from-year">Vuodesta</label>
+          <input type="number" id="from-year" name="from_year"
+                 min="1000" max="2999" value="{{ from_year }}">
+          <label for="to-year">Vuoteen</label>
+          <input type="number" id="to-year" name="to_year"
+                 min="1000" max="2999" value="{{ to_year }}">
+          <fieldset>
+            <legend>Kategoriat ja tagit</legend>
+            {% for tag in available_tags %}
+              <label>
+                <input type="checkbox" name="tags" value="{{ tag }}"
+                       {% if tag in selected_tags %}checked{% endif %}>
+                {{ tag }}
+              </label>
+            {% else %}
+              <p>Viitteille ei ole vielä lisätty kategorioita tai tageja.</p>
+            {% endfor %}
+          </fieldset>
+          <div class="dove-filter-actions">
+            <button type="submit">Käytä suodattimia</button>
+            <a href="{{ url_for('index') }}">Tyhjennä suodattimet</a>
+          </div>
+        </form>
+      {% endif %}
     </nav>
   {% endblock %}
   <main class="dove-body">

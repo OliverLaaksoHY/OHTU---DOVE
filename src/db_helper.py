@@ -10,6 +10,7 @@ from config import app, db
 def reset_db():
     """Clear all entries from the book_references table."""
     print("Clearing contents from table book_references")
+    db.session.execute(text("DELETE FROM reference_tags"))
     sql = text("DELETE FROM book_references")
     db.session.execute(sql)
     db.session.commit()
@@ -43,12 +44,9 @@ def setup_db():
     with open(schema_path, "r", encoding="utf-8") as schema_file:
         schema_sql = schema_file.read().strip()
 
-    sql = text(schema_sql)
-
-    for statement in sql.text.split(";"):
+    for statement in schema_sql.split(";"):
         if statement.strip():
             db.session.execute(text(statement))
-    #db.session.execute(sql)
     db.session.commit()
 
 if __name__ == "__main__":

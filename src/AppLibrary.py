@@ -20,12 +20,13 @@ class AppLibrary:
         )
         response.raise_for_status()
 
-    def create_reference(self, title, author, year):
+    def create_reference(self, title, author, year, tag=""):
         """Create a reference through the application's form endpoint."""
         data = {
             "title": title,
             "author": author,
             "year": year,
+            "tag": tag,
         }
 
         response = requests.post(

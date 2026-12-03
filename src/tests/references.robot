@@ -125,7 +125,40 @@ BibTeX Page For Missing Reference Shows Not Found
     Go To    ${HOME_URL}/bibtex/999999
     Get Text    body    *=    Reference not found
 
-*** Test Cases ***
+Filter References By Year Range
+    Create Reference    The Hobbit    J. R. R. Tolkien    1937
+    Create Reference    Dune    Frank Herbert    1965
+    Open DOVE From Desktop
+    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Fill Text    iframe[name="dove-content"] >>> id=from-year    1937
+    Fill Text    iframe[name="dove-content"] >>> id=to-year    1937
+    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
+    Get Text    iframe[name="dove-content"] >>> css=tbody    *=    The Hobbit
+
+Clear Reference Filters
+    Create Reference    The Hobbit    J. R. R. Tolkien    1937
+    Create Reference    Dune    Frank Herbert    1965
+    Open DOVE From Desktop
+    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Fill Text    iframe[name="dove-content"] >>> id=from-year    1950
+    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
+    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Click    iframe[name="dove-content"] >>> text=Tyhjennä suodattimet
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    2
+
+Filter References By Tag
+    Create Reference    Dune    Frank Herbert    1965    science-fiction
+    Create Reference    The Hobbit    J. R. R. Tolkien    1937
+    Open DOVE From Desktop
+    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Get Element Count    iframe[name="dove-content"] >>> css=input[name="tags"][value="science-fiction"]    ==    1
+    Check Checkbox    iframe[name="dove-content"] >>> css=input[name="tags"][value="science-fiction"]
+    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
+    Get Text    iframe[name="dove-content"] >>> css=tbody    *=    Dune
+
 Create Reference With Tag
     Go To Add Reference Page
     Set Reference Fields    Test Title    Test Author    2023
@@ -146,3 +179,8 @@ Create Reference With Whitespace Tag
     Set Tag    ${SPACE * 3}
     Click Create Reference
     Get Text    body    contains    Test Title
+
+*** Keywords ***
+Open DOVE From Desktop
+    Go To    ${HOME_URL}/desktop
+    Click    .desktop-shortcut >> text=DOVE

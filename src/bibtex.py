@@ -1,4 +1,4 @@
-"""Convert book references into BibTeX entries."""
+"""Convert references into BibTeX entries."""
 
 import re
 
@@ -14,7 +14,6 @@ _BIBTEX_SPECIAL_CHARACTERS = {
     "^": r"\textasciicircum{}",
     "\\": r"\textbackslash{}",
 }
-
 
 def remove_bibtex(value):
     """Remove characters that have BibiTex meaning."""
@@ -40,12 +39,52 @@ def citation_key(reference):
     return f"{surname}{reference.year}"
 
 
-def to_bibtex(reference):
-    """Format a reference as a BibTeX @book entry."""
+def _book_entry(reference, key):
+    """Format a book reference as a BibTeX entry."""
     return (
-        f"@book{{{citation_key(reference)},\n"
+        f"@book{{{key},\n"
         f"  title = {{{remove_bibtex(reference.title)}}},\n"
         f"  author = {{{remove_bibtex(reference.author)}}},\n"
         f"  year = {{{reference.year}}}\n"
         "}\n"
     )
+
+
+def _article_entry(reference, key):
+    """Format an article reference as a BibTeX entry."""
+    return (
+        f"@article{{{key},\n"
+        f"  title = {{{remove_bibtex(reference.title)}}},\n"
+        f"  author = {{{remove_bibtex(reference.author)}}},\n"
+        f"  journal = {{{remove_bibtex(reference.journal)}}},\n"
+        f"  year = {{{reference.year}}},\n"
+        f"  volume = {{{reference.volume}}},\n"
+        f"  pages = {{{remove_bibtex(reference.pages)}}}\n"
+        "}\n"
+    )
+
+
+def _inproceeding_entry(reference, key):
+    """Format an inproceedings reference as a BibTeX entry."""
+    lines = [
+        f"@inproceedings{{{key},",
+        f"  title = {{{remove_bibtex(reference.title)}}},",
+        f"  author = {{{remove_bibtex(reference.author)}}},",
+        f"  booktitle = {{{remove_bibtex(reference.booktitle)}}},",
+    ]
+    if reference.pages:
+        lines.append(f"  pages = {{{remove_bibtex(reference.pages)}}},")
+    lines.append(f"  year = {{{reference.year}}}")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def to_bibtex(reference):
+    """Format a reference as the appropriate BibTeX entry."""
+    reference_type = getattr(reference, "reference_type", "book")
+    key = citation_key(reference)
+    if reference_type == "article":
+        return _article_entry(reference, key)
+    if reference_type == "inproceeding":
+        return _inproceeding_entry(reference, key)
+    return _book_entry(reference, key)

@@ -22,6 +22,13 @@ def validate_year_entry(year):
     if not re.search("^[1-2][0-9]{3}$", year):
         raise UserInputError("Year must be an integer between 1000 and 2999")
 
+
+def validate_volume_entry(volume):
+    """Validate that a volume is a positive integer."""
+    if not re.search("^[1-9][0-9]*$", volume):
+        raise UserInputError("Volume must be a positive integer")
+
+
 def validate_tag(tag):
     """Validate and normalize a tag."""
     tag = tag.strip()

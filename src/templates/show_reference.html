@@ -4,12 +4,28 @@
 
 {% block content %}
     <p>
-        <a href="/edit_reference/{{reference.id}}">Edit reference</a>
-        <a href="/bibtex/{{reference.id}}">View BibTeX</a>
-        <a href="/delete_reference/{{reference.id}}">Delete</a>
+        <a href="{{ reference.edit_url }}">Edit reference</a>
+        <a href="{{ reference.bibtex_url }}">View BibTeX</a>
+        <a href="{{ reference.delete_url }}">Delete</a>
     </p>
     <h2>{{ reference.title }}</h2>
+    <p>Type: {{ reference.reference_type }}</p>
     <p>Author: {{ reference.author }}</p>
+    {% if reference.reference_type == "article" %}
+    <p>Journal: {{ reference.journal }}</p>
     <p>Year: {{ reference.year }}</p>
+    <p>Volume: {{ reference.volume }}</p>
+    <p>Pages: {{ reference.pages }}</p>
+    {% elif reference.reference_type == "inproceeding" %}
+    <p>Year: {{ reference.year }}</p>
+    <p>Book title: {{ reference.booktitle }}</p>
+    {% if reference.pages %}
+    <p>Pages: {{ reference.pages }}</p>
+    {% endif %}
+    {% else %}
+    <p>Year: {{ reference.year }}</p>
+    {% if tag %}
     <p>Tags: {{ tag }}</p>
+    {% endif %}
+    {% endif %}
 {% endblock %}

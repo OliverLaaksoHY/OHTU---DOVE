@@ -1,3 +1,5 @@
+"""Database operations for reference tags."""
+
 from sqlalchemy import text
 from config import db
 

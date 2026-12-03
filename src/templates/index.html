@@ -17,9 +17,9 @@
       <tbody>
         {% for reference in references %}
           <tr>
-            <td><a href="{{ url_for('show_reference', reference_id=reference.id) }}">{{ reference.title }}</a></td>
+            <td><a href="{{ reference.reference_url }}">{{ reference.title }}</a></td>
             <td>{{ reference.author }}</td>
-            <td>{{ reference.tag }}</td>
+            <td>{{ reference.tag or '' }}</td>
             <td>{{ reference.year }}</td>
           </tr>
         {% else %}

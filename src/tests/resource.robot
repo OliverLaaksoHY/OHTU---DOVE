@@ -45,6 +45,26 @@ Set Reference Year
     [Arguments]  ${year}
     Fill Text  id=year  ${year}
 
+Select Reference Type
+    [Arguments]  ${reference_type}
+    Select Options By  id=reference_type  value  ${reference_type}
+
+Set Reference Journal
+    [Arguments]  ${journal}
+    Fill Text  id=article-journal  ${journal}
+
+Set Reference Volume
+    [Arguments]  ${volume}
+    Fill Text  id=article-volume  ${volume}
+
+Set Reference Pages
+    [Arguments]  ${pages}
+    Fill Text  css=input[name="pages"]:not([disabled])  ${pages}
+
+Set Reference Book Title
+    [Arguments]  ${booktitle}
+    Fill Text  id=inproceeding-booktitle  ${booktitle}
+
 Click Create Reference
     Click  input[type="submit"]
 

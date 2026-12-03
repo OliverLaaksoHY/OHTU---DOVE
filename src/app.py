@@ -9,9 +9,11 @@ from bibtex import to_bibtex
 from config import app, test_env
 from db_helper import reset_db
 from repositories.book_reference_repository import (
+    db_add_tag_to_reference,
     db_create_reference,
     db_update_book_reference,
     get_reference_by_id,
+    get_reference_tag,
     get_references,
     db_delete_reference
 )
@@ -34,11 +36,13 @@ def create_reference():
     title = request.form["title"].strip()
     author = request.form["author"].strip()
     year = request.form["year"]
+    tag = request.form["tag"].strip()
 
     try:
         utils.validate_text_entries([("title", title), ("author", author)])
         utils.validate_year_entry(year)
-        db_create_reference(title, author, year)
+        reference_id = db_create_reference(title, author, year)
+        db_add_tag_to_reference(reference_id, tag)
     except UserInputError as error:
         flash(str(error))
         return redirect("/add_reference")
@@ -54,9 +58,10 @@ def desktop():
 def show_reference(reference_id):
     """Render the detail page for one reference."""
     reference = get_reference_by_id(reference_id)
+    tag = get_reference_tag(reference_id)
     if not reference:
         return "Reference not found", 404
-    return render_template("show_reference.html", reference=reference)
+    return render_template("show_reference.html", reference=reference, tag=tag)
 
 @app.route("/bibtex/<int:reference_id>")
 def bibtex_entry(reference_id):
@@ -114,6 +119,8 @@ def delete_reference(reference_id):
         return redirect("/")
 
     return redirect("/reference/" + str(reference_id))
+
+
 
 # testausta varten oleva reitti
 if test_env:

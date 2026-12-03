@@ -1,6 +1,6 @@
 """Database operations for book references."""
 
-from sqlalchemy import text
+from sqlalchemy import bindparam, text
 
 from config import db
 from entities.book_reference import Reference
@@ -14,6 +14,46 @@ def get_references():
                                         ON t.reference_id = b.id"""))
     references = result.fetchall()
     return [Reference(ref[0], ref[1], ref[2], ref[3], ref[4]) for ref in references]
+
+
+def get_tags():
+    """Return all tags assigned to references."""
+    result = db.session.execute(
+        text("SELECT DISTINCT tag FROM reference_tags ORDER BY tag")
+    )
+    return [row[0] for row in result.fetchall()]
+
+
+def filter_references(from_year=None, to_year=None, tags=None):
+    """Return references matching optional year bounds and any selected tag."""
+    conditions = []
+    parameters = {}
+    if from_year is not None:
+        conditions.append("b.year >= :from_year")
+        parameters["from_year"] = from_year
+    if to_year is not None:
+        conditions.append("b.year <= :to_year")
+        parameters["to_year"] = to_year
+    if tags:
+        conditions.append(
+            "b.id IN (SELECT reference_id FROM reference_tags WHERE tag IN :tags)"
+        )
+        parameters["tags"] = tags
+
+    where_clause = f" WHERE {' AND '.join(conditions)}" if conditions else ""
+    sql = text(
+        "SELECT b.id, b.title, b.author, b.year, t.tag "
+        "FROM book_references AS b "
+        "LEFT JOIN reference_tags AS t ON t.reference_id = b.id"
+        f"{where_clause} ORDER BY b.id"
+    )
+    if tags:
+        sql = sql.bindparams(bindparam("tags", expanding=True))
+    result = db.session.execute(sql, parameters)
+    return [
+        Reference(row[0], row[1], row[2], row[3], row[4])
+        for row in result.fetchall()
+    ]
 
 
 def db_create_reference(title, author, year):
@@ -46,6 +86,10 @@ def get_reference_by_id(reference_id):
 
 def db_delete_reference(reference_id):
     """Delete a reference and commit the transaction."""
+    db.session.execute(
+        text("DELETE FROM reference_tags WHERE reference_id = :id"),
+        {"id": reference_id},
+    )
     sql = text("DELETE FROM book_references WHERE id = :id")
     db.session.execute(sql, { "id": reference_id })
     db.session.commit()

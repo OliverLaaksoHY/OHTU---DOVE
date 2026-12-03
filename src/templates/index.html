@@ -23,7 +23,15 @@
             <td>{{ reference.year }}</td>
           </tr>
         {% else %}
-          <tr><td colspan="3">Ei tallennettuja viitteitä.</td></tr>
+          <tr>
+            <td colspan="4">
+              {% if has_active_filters %}
+                Suodattimilla ei löytynyt viitteitä.
+              {% else %}
+                Ei tallennettuja viitteitä.
+              {% endif %}
+            </td>
+          </tr>
         {% endfor %}
       </tbody>
     </table>

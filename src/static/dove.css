@@ -60,6 +60,7 @@
 /* Ylävalikko ja sen valikkopainikkeet. */
 .dove-menu-bar {
   display: flex;
+  align-items: center;
   padding-inline: .25rem;
   border-bottom: 1px solid #555;
 }
@@ -77,6 +78,62 @@
 
 #file-menu {
   position-anchor: --file-button;
+}
+
+[popovertarget="reference-filter"] {
+  margin-left: auto;
+  anchor-name: --reference-filter-button;
+}
+
+.dove-filter-popover {
+  position: fixed;
+  position-anchor: --reference-filter-button;
+  inset: auto;
+  top: anchor(bottom);
+  right: anchor(right);
+  box-sizing: border-box;
+  width: min(22rem, calc(100vw - 1rem));
+  max-height: min(80vh, 36rem);
+  overflow: auto;
+  margin: .25rem 0 0;
+  padding: .75rem;
+  border: 1px solid #444;
+  background: var(--silver);
+  box-shadow: var(--raised), 2px 2px #444;
+}
+
+.dove-filter-popover h2 {
+  margin: 0 0 .5rem;
+  font-size: 1rem;
+}
+
+.dove-filter-popover > label,
+.dove-filter-popover > input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: .35rem;
+}
+
+.dove-filter-popover fieldset {
+  max-height: 10rem;
+  overflow: auto;
+  margin: .5rem 0;
+}
+
+.dove-filter-popover fieldset label {
+  display: block;
+}
+
+.dove-filter-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+
+.dove-filter-actions a {
+  color: inherit;
 }
 
 .dove-menu {

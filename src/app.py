@@ -2,7 +2,7 @@
 
 import json
 
-from flask import flash, jsonify, redirect, render_template, request
+from flask import abort, flash, jsonify, redirect, render_template, request
 
 import utils
 from bibtex import to_bibtex
@@ -16,15 +16,55 @@ from repositories.book_reference_repository import (
     get_reference_by_id,
     get_reference_tag,
     get_references,
-    db_delete_reference
+    db_delete_reference,
+    filter_references,
+    get_tags,
 )
 from utils import UserInputError
 
 @app.route("/")
 def index():
-    """Render the home page with all saved references."""
-    references = get_references()
-    return render_template("index.html", references=references)
+    """Render references matching the selected year and tag filters."""
+    from_year = request.args.get("from_year", "").strip()
+    to_year = request.args.get("to_year", "").strip()
+    try:
+        if from_year:
+            utils.validate_year_entry(from_year)
+        if to_year:
+            utils.validate_year_entry(to_year)
+    except UserInputError as error:
+        abort(400, description=str(error))
+
+    from_year_value = int(from_year) if from_year else None
+    to_year_value = int(to_year) if to_year else None
+    if (
+        from_year_value is not None
+        and to_year_value is not None
+        and from_year_value > to_year_value
+    ):
+        abort(400, description="The starting year must not be later than the ending year.")
+
+    available_tags = get_tags()
+    selected_tags = [
+        tag.strip() for tag in request.args.getlist("tags") if tag.strip()
+    ]
+    if from_year_value is not None or to_year_value is not None or selected_tags:
+        references = filter_references(
+            from_year_value,
+            to_year_value,
+            selected_tags,
+        )
+    else:
+        references = get_references()
+    return render_template(
+        "index.html",
+        references=references,
+        available_tags=available_tags,
+        selected_tags=selected_tags,
+        from_year=from_year,
+        to_year=to_year,
+        has_active_filters=bool(from_year or to_year or selected_tags),
+    )
 
 @app.route("/add_reference")
 def add_reference():

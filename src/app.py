@@ -36,13 +36,14 @@ def create_reference():
     title = request.form["title"].strip()
     author = request.form["author"].strip()
     year = request.form["year"]
-    tag = request.form["tag"].strip()
+    tag = request.form.get("tag", "").strip()
 
     try:
         utils.validate_text_entries([("title", title), ("author", author)])
         utils.validate_year_entry(year)
         reference_id = db_create_reference(title, author, year)
-        db_add_tag_to_reference(reference_id, tag)
+        if tag:
+            db_add_tag_to_reference(reference_id, tag)
     except UserInputError as error:
         flash(str(error))
         return redirect("/add_reference")

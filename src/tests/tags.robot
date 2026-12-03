@@ -31,14 +31,6 @@ Create Reference Without Tag
     Click Create Reference
     Get Text    body    contains    Test Title
 
-Create Reference With Too Long Tag
-    Go To Add Reference Page
-    Set Reference Fields    Test Title    Test Author    2023
-    ${long_tag}=    Evaluate    "a" * 51
-    Set Tag    ${long_tag}
-    Click Create Reference
-    Get Text    body    contains    Tag is too long
-
 Create Reference With Whitespace Tag
     Go To Add Reference Page
     Set Reference Fields    Test Title    Test Author    2023

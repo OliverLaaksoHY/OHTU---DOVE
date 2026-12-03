@@ -3,7 +3,7 @@
 from sqlalchemy import bindparam, text
 
 from config import db
-from entities.reference import Reference
+from entities.book_reference import Reference
 
 REFERENCE_TYPES = {
     "book": {

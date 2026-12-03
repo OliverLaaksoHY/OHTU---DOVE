@@ -5,7 +5,7 @@
 {% block content %}
 <h2>Add Reference</h2>
 
-<form action="/create_reference" method="post" enctype="multipart/form-data">
+<form action="/create_reference" method="post" enctype ="multipart/form-data">
   <p>
     <label for="reference_type">Reference type:</label> <br />
     <select name="reference_type" id="reference_type">
@@ -17,21 +17,13 @@
 
   <p>
     <label for="title">Title:</label> <br />
-    <input type="text" name="title" id="title" maxlength="50" required/>
+    <input type="text" name = "title" id ="title" maxlength="50" required/>
   </p>
-
+  
   <p>
     <label for="author">Author:</label> <br />
-    <input type="text" name="author" id="author" maxlength="50" required/>
+    <input type="text" name = "author" id ="author" maxlength="50" required/>
   </p>
-
-  <div class="reference-fields" data-reference-type="book" {% if reference_type != "book" %}hidden{% endif %}>
-    <p>
-      <label for="tag">Tags:</label> <br />
-      <input type="text" name="tag" id="tag" maxlength="50"
-             {% if reference_type != "book" %}disabled{% endif %}/>
-    </p>
-  </div>
 
   <div class="reference-fields" data-reference-type="article" {% if reference_type != "article" %}hidden{% endif %}>
     <p>
@@ -69,9 +61,14 @@
 
   <p>
     <label for="year">Year:</label> <br/>
-    <input type="number" name="year" id="year" required/>
+    <input type="number" name = "year" id = "year" pattern="[1-2][0-9]{3} required"/>
   </p>
 
+  <p class="reference-fields" data-reference-type="book" {% if reference_type != "book" %}hidden{% endif %}>
+    <label for="tag">Tags:</label> <br/>
+    <input type="text" name = "tag" id = "tag" maxlength="20" {% if reference_type != "book" %}disabled{% endif %}/>
+  </p>
+  
   <input type="submit" value="Upload reference"/>
 </form>
 

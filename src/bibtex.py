@@ -15,6 +15,7 @@ _BIBTEX_SPECIAL_CHARACTERS = {
     "\\": r"\textbackslash{}",
 }
 
+
 def remove_bibtex(value):
     """Remove characters that have BibiTex meaning."""
     clean_string = ""
@@ -37,17 +38,6 @@ def citation_key(reference):
     surname = re.sub(r"\W+", "", surname).lower() or "reference"
 
     return f"{surname}{reference.year}"
-
-
-def _book_entry(reference, key):
-    """Format a book reference as a BibTeX entry."""
-    return (
-        f"@book{{{key},\n"
-        f"  title = {{{remove_bibtex(reference.title)}}},\n"
-        f"  author = {{{remove_bibtex(reference.author)}}},\n"
-        f"  year = {{{reference.year}}}\n"
-        "}\n"
-    )
 
 
 def _article_entry(reference, key):
@@ -87,4 +77,10 @@ def to_bibtex(reference):
         return _article_entry(reference, key)
     if reference_type == "inproceeding":
         return _inproceeding_entry(reference, key)
-    return _book_entry(reference, key)
+    return (
+        f"@book{{{citation_key(reference)},\n"
+        f"  title = {{{remove_bibtex(reference.title)}}},\n"
+        f"  author = {{{remove_bibtex(reference.author)}}},\n"
+        f"  year = {{{reference.year}}}\n"
+        "}\n"
+    )

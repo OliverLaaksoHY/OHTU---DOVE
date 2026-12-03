@@ -3,7 +3,7 @@
 import unittest
 
 from bibtex import to_bibtex
-from entities.reference import Reference
+from entities.book_reference import Reference
 from utils import UserInputError, validate_volume_entry
 
 

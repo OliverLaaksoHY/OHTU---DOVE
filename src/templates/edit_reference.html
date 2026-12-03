@@ -5,24 +5,20 @@
 {% block content %}
 <h2>Edit Reference</h2>
 
-<form action="{% if reference_type == 'book' %}/update_reference{% else %}/update_reference/{{ reference_type }}{% endif %}" method="post">
+<form action="{{ url_for('update_reference') }}" method="post">
     <input type="hidden" name="reference_id" value="{{ reference.id }}">
+    <input type="hidden" name="reference_type" value="{{ reference_type }}">
   <p>
     <label for="title">Title:</label> <br />
     <input type="text" name="title" id="title" value="{{ reference.title }}" maxlength="50" required>
   </p>
-
+  
   <p>
     <label for="author">Author:</label> <br />
     <input type="text" name="author" id="author" value="{{ reference.author }}" maxlength="50" required>
   </p>
 
-  {% if reference_type == "book" %}
-  <p>
-    <label for="tag">Tags:</label> <br />
-    <input type="text" name="tag" id="tag" value="{{ tag or '' }}" maxlength="50">
-  </p>
-  {% elif reference_type == "article" %}
+  {% if reference_type == "article" %}
   <p>
     <label for="article-journal">Journal:</label> <br />
     <input type="text" name="journal" id="article-journal" value="{{ reference.journal }}" maxlength="50" required>
@@ -53,6 +49,13 @@
     <label for="year">Year:</label> <br/>
     <input type="number" name="year" id="year" value="{{ reference.year }}" min="1000" max="2999" required>
   </p>
+  
+  {% if reference_type == "book" %}
+  <p>
+    <label for="tag">Tags:</label> <br/>
+    <input type="text" name = "tag" id = "tag" value="{{ tag }}" maxlength="20"/>
+  </p>
+  {% endif %}
 
   <input type="submit" value="Update reference"/>
 </form>

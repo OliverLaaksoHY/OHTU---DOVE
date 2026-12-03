@@ -8,14 +8,12 @@ from config import app, db
 
 
 def reset_db():
-    """Clear all entries from every application table."""
+    """Clear all entries from the reference tables."""
     print("Clearing contents from all reference tables")
-    tables_in_db = tables()
-    if "reference_tags" in tables_in_db:
-        db.session.execute(text("DELETE FROM reference_tags"))
-    for table in tables_in_db:
-        if table != "reference_tags":
-            db.session.execute(text(f"DELETE FROM {table}"))
+    db.session.execute(text("DELETE FROM reference_tags"))
+    db.session.execute(text("DELETE FROM book_references"))
+    db.session.execute(text("DELETE FROM article_references"))
+    db.session.execute(text("DELETE FROM inproceeding_references"))
     db.session.commit()
 
 

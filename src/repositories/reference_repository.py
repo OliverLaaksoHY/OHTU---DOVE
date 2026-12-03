@@ -8,11 +8,13 @@ from entities.book_reference import Reference
 REFERENCE_TYPES = {
     "book": {
         "table": "book_references",
+        "tag_column": "book_reference_id",
         "columns": ("id", "title", "author", "year"),
         "fields": ("title", "author", "year"),
     },
     "article": {
         "table": "article_references",
+        "tag_column": "article_reference_id",
         "columns": (
             "id",
             "title",
@@ -26,6 +28,7 @@ REFERENCE_TYPES = {
     },
     "inproceeding": {
         "table": "inproceeding_references",
+        "tag_column": "inproceeding_reference_id",
         "columns": ("id", "title", "author", "year", "booktitle", "pages"),
         "fields": ("title", "author", "year", "booktitle", "pages"),
     },
@@ -37,7 +40,7 @@ def get_reference_fields(reference_type):
     return REFERENCE_TYPES[reference_type]["fields"]
 
 
-def _build_reference(reference_type, row, tag=None):
+def _build_reference(reference_type, row):
     """Create a reference entity from a database row."""
     config = REFERENCE_TYPES[reference_type]
     values = dict(zip(config["columns"], row))
@@ -46,7 +49,6 @@ def _build_reference(reference_type, row, tag=None):
         values.pop("title"),
         values.pop("author"),
         values.pop("year"),
-        tag=tag,
         reference_type=reference_type,
         **values,
     )
@@ -59,32 +61,36 @@ def _select_sql(reference_type, conditions=None):
     where_clause = ""
     if conditions:
         where_clause = " WHERE " + " AND ".join(conditions)
-    if reference_type == "book":
-        sql = (
-            f"SELECT {columns}, t.tag "
-            f"FROM {config['table']} AS b "
-            "LEFT JOIN reference_tags AS t ON t.reference_id = b.id"
-            f"{where_clause} ORDER BY b.id"
-        )
-    else:
-        sql = (
-            f"SELECT {columns} "
-            f"FROM {config['table']} AS b"
-            f"{where_clause} ORDER BY b.id"
-        )
+    sql = (
+        f"SELECT {columns}, t.name "
+        f"FROM {config['table']} AS b "
+        "LEFT JOIN reference_tags AS rt "
+        f"ON rt.{config['tag_column']} = b.id "
+        "LEFT JOIN tags AS t ON t.id = rt.tag_id"
+        f"{where_clause} ORDER BY b.id, t.name"
+    )
     return text(sql)
 
 
 def _fetch_references(reference_type, conditions=None, parameters=None):
     """Execute a select and return the matching reference entities."""
     sql = _select_sql(reference_type, conditions)
-    if reference_type == "book" and parameters and "tags" in parameters:
+    if parameters and "tags" in parameters:
         sql = sql.bindparams(bindparam("tags", expanding=True))
     result = db.session.execute(sql, parameters or {})
-    references = []
+    references_by_id = {}
     for row in result.fetchall():
-        tag = row[-1] if reference_type == "book" else None
-        references.append(_build_reference(reference_type, row, tag=tag))
+        reference_id = row[0]
+        if reference_id not in references_by_id:
+            reference = _build_reference(reference_type, row[:-1])
+            reference.tags = []
+            references_by_id[reference_id] = reference
+        if row[-1] and row[-1] not in references_by_id[reference_id].tags:
+            references_by_id[reference_id].tags.append(row[-1])
+
+    references = list(references_by_id.values())
+    for reference in references:
+        reference.tag = ", ".join(reference.tags)
     return references
 
 
@@ -92,14 +98,23 @@ def get_references():
     """Return all references of every type as domain entities."""
     references = []
     for reference_type in REFERENCE_TYPES:
-        references.extend(_fetch_references(reference_type))
+        references.extend(get_references_by_type(reference_type))
     return references
+
+
+def get_references_by_type(reference_type):
+    """Return all references of one supported type."""
+    return _fetch_references(reference_type)
 
 
 def get_tags():
     """Return all tags assigned to references."""
     result = db.session.execute(
-        text("SELECT DISTINCT tag FROM reference_tags ORDER BY tag")
+        text(
+            "SELECT DISTINCT tags.name FROM tags "
+            "JOIN reference_tags ON reference_tags.tag_id = tags.id "
+            "ORDER BY tags.name"
+        )
     )
     return [row[0] for row in result.fetchall()]
 
@@ -108,10 +123,7 @@ def get_tags():
 def filter_references(from_year=None, to_year=None, tags=None):
     """Return references matching optional year bounds and selected tags."""
     references = []
-    for reference_type in REFERENCE_TYPES:
-        if tags and reference_type != "book":
-            continue
-
+    for reference_type, config in REFERENCE_TYPES.items():
         conditions = []
         parameters = {}
         if from_year is not None:
@@ -120,10 +132,13 @@ def filter_references(from_year=None, to_year=None, tags=None):
         if to_year is not None:
             conditions.append("b.year <= :to_year")
             parameters["to_year"] = to_year
-        if tags and reference_type == "book":
+        if tags:
             conditions.append(
                 "b.id IN "
-                "(SELECT reference_id FROM reference_tags WHERE tag IN :tags)"
+                "(SELECT rt."
+                f"{config['tag_column']} FROM reference_tags AS rt "
+                "JOIN tags AS t ON t.id = rt.tag_id "
+                "WHERE t.name IN :tags)"
             )
             parameters["tags"] = tags
 
@@ -179,11 +194,6 @@ def get_reference_by_id(reference_id, reference_type="book"):
 
 def db_delete_reference(reference_id, reference_type="book"):
     """Delete a reference of the given type and commit the transaction."""
-    if reference_type == "book":
-        db.session.execute(
-            text("DELETE FROM reference_tags WHERE reference_id = :id"),
-            {"id": reference_id},
-        )
     config = REFERENCE_TYPES[reference_type]
     sql = text(f"DELETE FROM {config['table']} WHERE id = :id")
     db.session.execute(sql, {"id": reference_id})

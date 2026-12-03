@@ -1,95 +1,49 @@
-"""Database operations for book references."""
+"""Compatibility wrappers for book-reference database operations."""
 
-from sqlalchemy import bindparam, text
-
-from config import db
-from entities.book_reference import Reference
+from repositories import reference_repository
 
 
 def get_references():
-    """Return all references as domain entities."""
-    result = db.session.execute(text("""SELECT b.id, b.title, b.author, b.year, t.tag
-                                        FROM book_references AS b 
-                                        LEFT JOIN reference_tags AS t
-                                        ON t.reference_id = b.id"""))
-    references = result.fetchall()
-    return [Reference(ref[0], ref[1], ref[2], ref[3], ref[4]) for ref in references]
+    """Return all book references as domain entities."""
+    return reference_repository.get_references_by_type("book")
 
 
 def get_tags():
     """Return all tags assigned to references."""
-    result = db.session.execute(
-        text("SELECT DISTINCT tag FROM reference_tags ORDER BY tag")
-    )
-    return [row[0] for row in result.fetchall()]
+    return reference_repository.get_tags()
 
 
 def filter_references(from_year=None, to_year=None, tags=None):
-    """Return references matching optional year bounds and any selected tag."""
-    conditions = []
-    parameters = {}
-    if from_year is not None:
-        conditions.append("b.year >= :from_year")
-        parameters["from_year"] = from_year
-    if to_year is not None:
-        conditions.append("b.year <= :to_year")
-        parameters["to_year"] = to_year
-    if tags:
-        conditions.append(
-            "b.id IN (SELECT reference_id FROM reference_tags WHERE tag IN :tags)"
-        )
-        parameters["tags"] = tags
-
-    where_clause = f" WHERE {' AND '.join(conditions)}" if conditions else ""
-    sql = text(
-        "SELECT b.id, b.title, b.author, b.year, t.tag "
-        "FROM book_references AS b "
-        "LEFT JOIN reference_tags AS t ON t.reference_id = b.id"
-        f"{where_clause} ORDER BY b.id"
-    )
-    if tags:
-        sql = sql.bindparams(bindparam("tags", expanding=True))
-    result = db.session.execute(sql, parameters)
+    """Return matching book references."""
     return [
-        Reference(row[0], row[1], row[2], row[3], row[4])
-        for row in result.fetchall()
+        reference
+        for reference in reference_repository.filter_references(
+            from_year, to_year, tags
+        )
+        if reference.reference_type == "book"
     ]
 
 
 def db_create_reference(title, author, year):
-    """Insert a reference and commit the transaction."""
-    sql = text("INSERT INTO book_references (title, author, year) VALUES (:title, :author, :year)")
-    db.session.execute(sql, { "title": title, "author": author, "year": year })
-    reference_id = db.session.execute(text("SELECT last_insert_rowid()")).scalar()
-    db.session.commit()
-    return reference_id  # Get the ID of the newly created reference
+    """Insert a book reference and return its ID."""
+    return reference_repository.db_create_reference(
+        {"title": title, "author": author, "year": year}
+    )
 
 
 def db_update_book_reference(reference_id, title, author, year):
-    """Update a reference and commit the transaction."""
-    sql = text(
-        "UPDATE book_references SET title = :title, author = :author, "
-        "year = :year WHERE id = :id"
+    """Update a book reference."""
+    reference_repository.db_update_reference(
+        reference_id,
+        {"title": title, "author": author, "year": year},
     )
-    db.session.execute(sql, { "title": title, "author": author, "year": year, "id": reference_id })
-    db.session.commit()
 
 
 def get_reference_by_id(reference_id):
-    """Return one reference by ID, or None if it does not exist."""
-    sql = text("SELECT id, title, author, year FROM book_references WHERE id = :id")
-    result = db.session.execute(sql, { "id": reference_id })
-    reference = result.fetchone()
-    if reference:
-        return Reference(reference[0], reference[1], reference[2], reference[3])
-    return None
+    """Return one book reference by ID, or None if it does not exist."""
+    return reference_repository.get_reference_by_id(reference_id)
+
 
 def db_delete_reference(reference_id):
-    """Delete a reference and commit the transaction."""
-    db.session.execute(
-        text("DELETE FROM reference_tags WHERE reference_id = :id"),
-        {"id": reference_id},
-    )
-    sql = text("DELETE FROM book_references WHERE id = :id")
-    db.session.execute(sql, { "id": reference_id })
-    db.session.commit()
+    """Delete a book reference and its tag associations."""
+    reference_repository.db_delete_reference(reference_id)

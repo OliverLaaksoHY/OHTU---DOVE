@@ -26,7 +26,7 @@ class AppLibrary:
             "title": title,
             "author": author,
             "year": year,
-            "tag": tag,
+            "tags": tag,
         }
 
         response = requests.post(

@@ -14,6 +14,7 @@ def reset_db():
     db.session.execute(text("DELETE FROM book_references"))
     db.session.execute(text("DELETE FROM article_references"))
     db.session.execute(text("DELETE FROM inproceeding_references"))
+    db.session.execute(text("DELETE FROM tags"))
     db.session.commit()
 
 
@@ -33,7 +34,7 @@ def setup_db():
     tables_in_db = tables()
     if len(tables_in_db) > 0:
         print(f"Tables exist, dropping: {', '.join(tables_in_db)}")
-        for table in tables_in_db:
+        for table in reversed(tables_in_db):
             sql = text(f"DROP TABLE {table}")
             db.session.execute(sql)
         db.session.commit()

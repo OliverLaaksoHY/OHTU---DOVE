@@ -64,9 +64,9 @@
     <input type="number" name = "year" id = "year" pattern="[1-2][0-9]{3} required"/>
   </p>
 
-  <p class="reference-fields" data-reference-type="book" {% if reference_type != "book" %}hidden{% endif %}>
-    <label for="tag">Tags:</label> <br/>
-    <input type="text" name = "tag" id = "tag" maxlength="20" {% if reference_type != "book" %}disabled{% endif %}/>
+  <p>
+    <label for="tags">Tags (comma-separated):</label> <br/>
+    <input type="text" name="tags" id="tags"/>
   </p>
   
   <input type="submit" value="Upload reference"/>

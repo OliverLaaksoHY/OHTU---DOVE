@@ -10,6 +10,7 @@
         <tr>
           <th scope="col">Teos</th>
           <th scope="col">Tekijä</th>
+          <th scope="col">Tags</th>
           <th scope="col">Vuosi</th>
         </tr>
       </thead>
@@ -18,6 +19,7 @@
           <tr>
             <td><a href="{{ url_for('show_reference', reference_id=reference.id) }}">{{ reference.title }}</a></td>
             <td>{{ reference.author }}</td>
+            <td>{{ reference.tag }}</td>
             <td>{{ reference.year }}</td>
           </tr>
         {% else %}

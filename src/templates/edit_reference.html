@@ -22,6 +22,10 @@
     <input type="number" name="year" id="year" value="{{ reference.year }}" min="1000" max="2999" required>
   </p>
   
+  <p>
+    <label for="tag">Tags:</label> <br/>
+    <input type="text" name = "tag" id = "tag" value="{{ tag }}" maxlength="20" required/>
+  </p>
   <input type="submit" value="Update reference"/>
 </form>
 {% endblock %}

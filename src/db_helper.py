@@ -44,7 +44,11 @@ def setup_db():
         schema_sql = schema_file.read().strip()
 
     sql = text(schema_sql)
-    db.session.execute(sql)
+
+    for statement in sql.text.split(";"):
+        if statement.strip():
+            db.session.execute(text(statement))
+    #db.session.execute(sql)
     db.session.commit()
 
 if __name__ == "__main__":

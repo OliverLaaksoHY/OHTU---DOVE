@@ -12,6 +12,7 @@ from repositories.book_reference_repository import (
     db_add_tag_to_reference,
     db_create_reference,
     db_update_book_reference,
+    db_update_reference_tag,
     get_reference_by_id,
     get_reference_tag,
     get_references,
@@ -82,9 +83,11 @@ def bibtex_entry(reference_id):
 def edit_reference(reference_id):
     """Render the edit form for one reference."""
     reference = get_reference_by_id(reference_id)
+
     if not reference:
         return "Reference not found", 404
-    return render_template("edit_reference.html", reference=reference)
+    tag = get_reference_tag(reference_id)
+    return render_template("edit_reference.html", reference=reference, tag=tag)
 
 @app.route("/update_reference", methods=["POST"])
 def update_reference():
@@ -93,11 +96,13 @@ def update_reference():
     author = request.form["author"].strip()
     year = request.form["year"]
     reference_id = request.form["reference_id"]
+    tag = request.form["tag"].strip()
 
     try:
         utils.validate_text_entries([("title", title), ("author", author)])
         utils.validate_year_entry(year)
         db_update_book_reference(reference_id, title, author, year)
+        db_update_reference_tag(reference_id, tag)
     except UserInputError as error:
         flash(str(error))
         return redirect("/edit_reference/" + reference_id)

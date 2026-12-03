@@ -63,3 +63,8 @@ def get_reference_tag(reference_id):
     tags = result.fetchall()
     return [tag[0] for tag in tags] if tags else None
 
+def db_update_reference_tag(reference_id, tag):
+    """Update the tag for a reference and commit the transaction."""
+    sql = text("UPDATE reference_tags SET tag = :tag WHERE reference_id = :reference_id")
+    db.session.execute(sql, { "tag": tag, "reference_id": reference_id })
+    db.session.commit()

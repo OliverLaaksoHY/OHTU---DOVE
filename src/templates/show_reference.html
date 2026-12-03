@@ -23,8 +23,8 @@
     {% endif %}
     {% else %}
     <p>Year: {{ reference.year }}</p>
-    {% if tag %}
-    <p>Tags: {{ tag }}</p>
     {% endif %}
+    {% if tags %}
+    <p>Tags: {{ tags|join(', ') }}</p>
     {% endif %}
 {% endblock %}

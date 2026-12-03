@@ -19,10 +19,9 @@ from repositories.reference_repository import (
     filter_references,
     get_tags,
 )
-from repositories.tag_repository import(
-    db_add_tag_to_reference,
+from repositories.tag_repository import (
     get_reference_tag,
-    db_update_reference_tag
+    db_update_reference_tags,
 )
 from utils import UserInputError
 
@@ -82,14 +81,24 @@ def _remove_reference(reference_id, reference_type):
         db_delete_reference(reference_id, reference_type)
 
 
-def _get_reference_tag(reference_id, reference_type):
-    """Return the tag for a book reference, or None for other types."""
-    if reference_type != "book":
-        return None
-    tag = get_reference_tag(reference_id)
-    if isinstance(tag, list):
-        return tag[0] if tag else ""
-    return tag or ""
+def _collect_tags():
+    """Validate comma-separated tags submitted for any reference type."""
+    submitted_tags = request.form.getlist("tags")
+    if not submitted_tags:
+        submitted_tags = [request.form.get("tag", "")]
+
+    tags = []
+    for submitted_tag in submitted_tags:
+        for value in submitted_tag.split(","):
+            tag = utils.validate_tag(value)
+            if tag and tag not in tags:
+                tags.append(tag)
+    return tags
+
+
+def _get_reference_tags(reference_id, reference_type):
+    """Return the tags assigned to a reference of any type."""
+    return get_reference_tag(reference_id, reference_type)
 
 
 def _create_reference(reference_type):
@@ -97,13 +106,10 @@ def _create_reference(reference_type):
     _validate_reference_type(reference_type)
     data = _collect_reference_data(reference_type)
     try:
-        tag = ""
-        if reference_type == "book":
-            tag = utils.validate_tag(request.form.get("tag", ""))
+        tags = _collect_tags()
         _validate_reference_data(reference_type, data)
         reference_id = db_create_reference(data, reference_type)
-        if tag:
-            db_add_tag_to_reference(reference_id, tag)
+        db_update_reference_tags(reference_id, tags, reference_type)
     except UserInputError as error:
         flash(str(error))
         return redirect(f"/add_reference{_type_path(reference_type)}")
@@ -117,13 +123,10 @@ def _update_reference(reference_type):
     data = _collect_reference_data(reference_type)
     reference_id = request.form["reference_id"]
     try:
-        tag = ""
-        if reference_type == "book":
-            tag = utils.validate_tag(request.form.get("tag", ""))
+        tags = _collect_tags()
         _validate_reference_data(reference_type, data)
         db_update_reference(reference_id, data, reference_type)
-        if reference_type == "book":
-            db_update_reference_tag(reference_id, tag)
+        db_update_reference_tags(reference_id, tags, reference_type)
     except UserInputError as error:
         flash(str(error))
         return redirect(
@@ -139,8 +142,8 @@ def _show_reference(reference_type, reference_id):
     reference = _get_reference(reference_id, reference_type)
     if not reference:
         return "Reference not found", 404
-    tag = _get_reference_tag(reference_id, reference_type)
-    return render_template("show_reference.html", reference=reference, tag=tag)
+    tags = _get_reference_tags(reference_id, reference_type)
+    return render_template("show_reference.html", reference=reference, tags=tags)
 
 
 def _bibtex_entry(reference_type, reference_id):
@@ -164,12 +167,12 @@ def _edit_reference(reference_type, reference_id):
     reference = _get_reference(reference_id, reference_type)
     if not reference:
         return "Reference not found", 404
-    tag = _get_reference_tag(reference_id, reference_type)
+    tags = _get_reference_tags(reference_id, reference_type)
     return render_template(
         "edit_reference.html",
         reference=reference,
         reference_type=reference_type,
-        tag=tag,
+        tags=tags,
     )
 
 

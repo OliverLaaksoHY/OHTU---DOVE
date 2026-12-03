@@ -13,7 +13,7 @@ Set Reference Fields
 
 Set Tag
     [Arguments]    ${tag}
-    Fill Text    input[name="tag"]    ${tag}
+    Fill Text    input[name="tags"]    ${tag}
 
 *** Test Cases ***
 Open Add Reference Page
@@ -159,13 +159,59 @@ Filter References By Tag
     Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
     Get Text    iframe[name="dove-content"] >>> css=tbody    *=    Dune
 
+Filter References By Tag Across Reference Types
+    Create Reference    Dune    Frank Herbert    1965    shared-tag
+    Go To Add Reference Page
+    Select Reference Type    article
+    Set Reference Title    An Article Study
+    Set Reference Author    Jane Doe
+    Set Reference Journal    A Journal
+    Set Reference Volume    5
+    Set Reference Pages    10--20
+    Set Reference Year    2020
+    Set Tag    shared-tag, article-only
+    Click Create Reference
+    Go To Add Reference Page
+    Select Reference Type    inproceeding
+    Set Reference Title    A Paper
+    Set Reference Author    Jane Doe
+    Set Reference Book Title    Proceedings
+    Set Reference Pages    1--9
+    Set Reference Year    2021
+    Set Tag    shared-tag, proceedings-only
+    Click Create Reference
+    Open DOVE From Desktop
+    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Check Checkbox    iframe[name="dove-content"] >>> css=input[name="tags"][value="shared-tag"]
+    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    3
+
+Edit Article Tags
+    Go To Add Reference Page
+    Select Reference Type    article
+    Set Reference Fields    Tagged Article    Jane Doe    2020
+    Set Reference Journal    A Journal
+    Set Reference Volume    5
+    Set Reference Pages    1--5
+    Set Tag    original
+    Click Create Reference
+    Go To    ${HOME_URL}
+    Click    text=Tagged Article
+    Click    text=Edit reference
+    Get Property    id=tags    value    ==    original
+    Set Tag    updated, shared
+    Click    input[value="Update reference"]
+    Go To    ${HOME_URL}
+    Click    text=Tagged Article
+    Get Text    body    *=    Tags: shared, updated
+
 Create Reference With Tag
     Go To Add Reference Page
     Set Reference Fields    Test Title    Test Author    2023
-    Set Tag    Python
+    Set Tag    Python, programming
     Click Create Reference
     Get Text    body    contains    Test Title
-    Get Text    body    contains    Python
+    Get Text    body    contains    Python, programming
 
 Create Reference Without Tag
     Go To Add Reference Page
@@ -189,6 +235,7 @@ Create Article Reference
     Set Reference Volume  5
     Set Reference Pages  10--20
     Set Reference Year  2020
+    Set Tag    research, journal-article
     Click Create Reference
     Home Page Should Be Open
     Click  text="An Article Study"
@@ -196,6 +243,7 @@ Create Article Reference
     Get Text  body  *=  Volume: 5
     Get Text  body  *=  Pages: 10--20
     Get Text  body  *=  Year: 2020
+    Get Text  body  *=  Tags: journal-article, research
 
 Create Inproceedings Reference
     Go To Add Reference Page
@@ -205,11 +253,13 @@ Create Inproceedings Reference
     Set Reference Book Title  Proceedings
     Set Reference Pages  1--9
     Set Reference Year  2021
+    Set Tag    proceedings
     Click Create Reference
     Home Page Should Be Open
     Click  text=A Paper
     Get Text  body  *=  Book title: Proceedings
     Get Text  body  *=  Pages: 1--9
+    Get Text  body  *=  Tags: proceedings
 
 View Article Bibtex
     Go To Add Reference Page

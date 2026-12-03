@@ -1,4 +1,4 @@
-"""Flask routes for managing book references."""
+"""Flask routes for managing references."""
 
 import json
 
@@ -8,10 +8,12 @@ import utils
 from bibtex import to_bibtex
 from config import app, test_env
 from db_helper import reset_db
-from repositories.book_reference_repository import (
+from repositories.reference_repository import (
+    REFERENCE_TYPES,
     db_create_reference,
-    db_update_book_reference,
+    db_update_reference,
     get_reference_by_id,
+    get_reference_fields,
     get_references,
     db_delete_reference,
     filter_references,
@@ -23,6 +25,170 @@ from repositories.tag_repository import(
     db_update_reference_tag
 )
 from utils import UserInputError
+
+
+def _validate_reference_type(reference_type):
+    """Abort with 404 when the reference type is unknown."""
+    if reference_type not in REFERENCE_TYPES:
+        abort(404)
+
+
+def _collect_reference_data(reference_type):
+    """Read and strip the fields belonging to a reference type."""
+    data = {}
+    for field in get_reference_fields(reference_type):
+        value = request.form.get(field, "").strip()
+        if reference_type == "inproceeding" and field == "pages" and not value:
+            value = None
+        data[field] = value
+    return data
+
+
+def _validate_reference_data(reference_type, data):
+    """Validate all user-provided fields for a reference type."""
+    text_entries = [("title", data["title"]), ("author", data["author"])]
+    if reference_type == "article":
+        text_entries.extend(
+            [("journal", data["journal"]), ("pages", data["pages"])]
+        )
+        utils.validate_volume_entry(data["volume"])
+    elif reference_type == "inproceeding":
+        text_entries.append(("booktitle", data["booktitle"]))
+        if data["pages"]:
+            utils.validate_text_entries([("pages", data["pages"])])
+    utils.validate_text_entries(text_entries)
+    utils.validate_year_entry(data["year"])
+
+
+def _type_path(reference_type):
+    """Return the URL path segment for a reference type."""
+    if reference_type == "book":
+        return ""
+    return f"/{reference_type}"
+
+
+def _get_reference(reference_id, reference_type):
+    """Fetch a reference using the matching repository signature."""
+    if reference_type == "book":
+        return get_reference_by_id(reference_id)
+    return get_reference_by_id(reference_id, reference_type)
+
+
+def _remove_reference(reference_id, reference_type):
+    """Delete a reference using the matching repository signature."""
+    if reference_type == "book":
+        db_delete_reference(reference_id)
+    else:
+        db_delete_reference(reference_id, reference_type)
+
+
+def _get_reference_tag(reference_id, reference_type):
+    """Return the tag for a book reference, or None for other types."""
+    if reference_type != "book":
+        return None
+    tag = get_reference_tag(reference_id)
+    if isinstance(tag, list):
+        return tag[0] if tag else ""
+    return tag or ""
+
+
+def _create_reference(reference_type):
+    """Validate and store a submitted reference."""
+    _validate_reference_type(reference_type)
+    data = _collect_reference_data(reference_type)
+    try:
+        tag = ""
+        if reference_type == "book":
+            tag = utils.validate_tag(request.form.get("tag", ""))
+        _validate_reference_data(reference_type, data)
+        reference_id = db_create_reference(data, reference_type)
+        if tag:
+            db_add_tag_to_reference(reference_id, tag)
+    except UserInputError as error:
+        flash(str(error))
+        return redirect(f"/add_reference{_type_path(reference_type)}")
+
+    return redirect("/")
+
+
+def _update_reference(reference_type):
+    """Validate and update a submitted reference."""
+    _validate_reference_type(reference_type)
+    data = _collect_reference_data(reference_type)
+    reference_id = request.form["reference_id"]
+    try:
+        tag = ""
+        if reference_type == "book":
+            tag = utils.validate_tag(request.form.get("tag", ""))
+        _validate_reference_data(reference_type, data)
+        db_update_reference(reference_id, data, reference_type)
+        if reference_type == "book":
+            db_update_reference_tag(reference_id, tag)
+    except UserInputError as error:
+        flash(str(error))
+        return redirect(
+            f"/edit_reference{_type_path(reference_type)}/{reference_id}"
+        )
+
+    return redirect("/")
+
+
+def _show_reference(reference_type, reference_id):
+    """Render the detail page for one reference."""
+    _validate_reference_type(reference_type)
+    reference = _get_reference(reference_id, reference_type)
+    if not reference:
+        return "Reference not found", 404
+    tag = _get_reference_tag(reference_id, reference_type)
+    return render_template("show_reference.html", reference=reference, tag=tag)
+
+
+def _bibtex_entry(reference_type, reference_id):
+    """Render the BibTeX entry for one reference."""
+    _validate_reference_type(reference_type)
+    reference = _get_reference(reference_id, reference_type)
+    if not reference:
+        return "Reference not found", 404
+    bibtex = to_bibtex(reference)
+    return render_template(
+        "bibtex_entry.html",
+        reference=reference,
+        bibtex=bibtex,
+        bibtex_json=json.dumps(bibtex),
+    )
+
+
+def _edit_reference(reference_type, reference_id):
+    """Render the edit form for one reference."""
+    _validate_reference_type(reference_type)
+    reference = _get_reference(reference_id, reference_type)
+    if not reference:
+        return "Reference not found", 404
+    tag = _get_reference_tag(reference_id, reference_type)
+    return render_template(
+        "edit_reference.html",
+        reference=reference,
+        reference_type=reference_type,
+        tag=tag,
+    )
+
+
+def _delete_reference(reference_type, reference_id):
+    """Render the delete confirmation page or delete a reference."""
+    _validate_reference_type(reference_type)
+    reference = _get_reference(reference_id, reference_type)
+    if not reference:
+        return "Reference not found", 404
+
+    if request.method == "GET":
+        return render_template("delete_reference.html", reference=reference)
+    if request.method == "POST" and "delete" in request.form:
+        _remove_reference(reference_id, reference_type)
+        return redirect("/")
+
+    if reference_type == "book":
+        return redirect(f"/reference/{reference_id}")
+    return redirect(reference.reference_url)
 
 
 @app.route("/")
@@ -71,28 +237,23 @@ def index():
 
 @app.route("/add_reference")
 def add_reference():
-    """Render the form for adding a reference."""
-    return render_template("add_reference.html")
+    """Render the form for adding a reference of any type."""
+    reference_type = request.args.get("type", "book")
+    if reference_type not in REFERENCE_TYPES:
+        reference_type = "book"
+    return render_template("add_reference.html", reference_type=reference_type)
+
+@app.route("/add_reference/<reference_type>")
+def add_reference_type(reference_type):
+    """Redirect to the unified add reference form with a preselected type."""
+    _validate_reference_type(reference_type)
+    return redirect(f"/add_reference?type={reference_type}")
 
 @app.route("/create_reference", methods=["POST"])
 def create_reference():
-    """Validate and save a submitted reference."""
-    title = request.form["title"].strip()
-    author = request.form["author"].strip()
-    year = request.form["year"]
-    tag = request.form.get("tag", "").strip()
-
-    try:
-        utils.validate_text_entries([("title", title), ("author", author)])
-        utils.validate_year_entry(year)
-        reference_id = db_create_reference(title, author, year)
-        if tag:
-            db_add_tag_to_reference(reference_id, tag)
-    except UserInputError as error:
-        flash(str(error))
-        return redirect("/add_reference")
-
-    return redirect("/")
+    """Validate and save a submitted reference of the selected type."""
+    reference_type = request.form.get("reference_type", "book")
+    return _create_reference(reference_type)
 
 @app.route("/desktop")
 def desktop():
@@ -101,75 +262,52 @@ def desktop():
 
 @app.route("/reference/<int:reference_id>")
 def show_reference(reference_id):
-    """Render the detail page for one reference."""
-    reference = get_reference_by_id(reference_id)
-    tag = get_reference_tag(reference_id)
-    if not reference:
-        return "Reference not found", 404
-    return render_template("show_reference.html", reference=reference, tag=tag)
+    """Render the detail page for a book reference."""
+    return _show_reference("book", reference_id)
+
+@app.route("/reference/<reference_type>/<int:reference_id>")
+def show_reference_type(reference_type, reference_id):
+    """Render the detail page for a reference of the given type."""
+    return _show_reference(reference_type, reference_id)
 
 @app.route("/bibtex/<int:reference_id>")
 def bibtex_entry(reference_id):
-    """Render the BibTeX entry for one reference."""
-    reference = get_reference_by_id(reference_id)
-    if not reference:
-        return "Reference not found", 404
-    bibtex = to_bibtex(reference)
-    return render_template(
-        "bibtex_entry.html",
-        reference=reference,
-        bibtex=bibtex,
-        bibtex_json=json.dumps(bibtex),
-    )
+    """Render the BibTeX entry for a book reference."""
+    return _bibtex_entry("book", reference_id)
 
-# EDIT REFERENCE BEGING
+@app.route("/bibtex/<reference_type>/<int:reference_id>")
+def bibtex_entry_type(reference_type, reference_id):
+    """Render the BibTeX entry for a reference of the given type."""
+    return _bibtex_entry(reference_type, reference_id)
+
 @app.route("/edit_reference/<int:reference_id>")
 def edit_reference(reference_id):
-    """Render the edit form for one reference."""
-    reference = get_reference_by_id(reference_id)
+    """Render the edit form for a book reference."""
+    return _edit_reference("book", reference_id)
 
-    if not reference:
-        return "Reference not found", 404
-    tag = get_reference_tag(reference_id)
-    return render_template("edit_reference.html", reference=reference, tag=tag)
+@app.route("/edit_reference/<reference_type>/<int:reference_id>")
+def edit_reference_type(reference_type, reference_id):
+    """Render the edit form for a reference of the given type."""
+    return _edit_reference(reference_type, reference_id)
 
 @app.route("/update_reference", methods=["POST"])
 def update_reference():
     """Validate and update a submitted reference."""
-    title = request.form["title"].strip()
-    author = request.form["author"].strip()
-    year = request.form["year"]
-    reference_id = request.form["reference_id"]
-    tag = request.form["tag"].strip()
-
-    try:
-        utils.validate_text_entries([("title", title), ("author", author)])
-        utils.validate_year_entry(year)
-        db_update_book_reference(reference_id, title, author, year)
-        db_update_reference_tag(reference_id, tag)
-    except UserInputError as error:
-        flash(str(error))
-        return redirect("/edit_reference/" + reference_id)
-
-    return redirect("/")
-# EDIT REFERENCE END
+    reference_type = request.form.get("reference_type", "book")
+    return _update_reference(reference_type)
 
 @app.route("/delete_reference/<int:reference_id>", methods=["GET", "POST"])
 def delete_reference(reference_id):
-    """Render the delete confirmation page or delete a reference."""
-    reference = get_reference_by_id(reference_id)
-    if not reference:
-        return "Reference not found", 404
+    """Render the delete confirmation page or delete a book reference."""
+    return _delete_reference("book", reference_id)
 
-    if request.method == "GET":
-        return render_template("delete_reference.html", reference=reference)
-    if request.method == "POST" and "delete" in request.form:
-        db_delete_reference(reference_id)
-        return redirect("/")
-
-    return redirect("/reference/" + str(reference_id))
-
-
+@app.route(
+    "/delete_reference/<reference_type>/<int:reference_id>",
+    methods=["GET", "POST"],
+)
+def delete_reference_type(reference_type, reference_id):
+    """Render the delete page or delete a reference of the given type."""
+    return _delete_reference(reference_type, reference_id)
 
 # testausta varten oleva reitti
 if test_env:

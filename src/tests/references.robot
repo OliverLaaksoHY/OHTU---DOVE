@@ -180,6 +180,53 @@ Create Reference With Whitespace Tag
     Click Create Reference
     Get Text    body    contains    Test Title
 
+Create Article Reference
+    Go To Add Reference Page
+    Select Reference Type  article
+    Set Reference Title  An Article Study
+    Set Reference Author  Jane Doe
+    Set Reference Journal  A Journal
+    Set Reference Volume  5
+    Set Reference Pages  10--20
+    Set Reference Year  2020
+    Click Create Reference
+    Home Page Should Be Open
+    Click  text="An Article Study"
+    Get Text  body  *=  Journal: A Journal
+    Get Text  body  *=  Volume: 5
+    Get Text  body  *=  Pages: 10--20
+    Get Text  body  *=  Year: 2020
+
+Create Inproceedings Reference
+    Go To Add Reference Page
+    Select Reference Type  inproceeding
+    Set Reference Title  A Paper
+    Set Reference Author  Jane Doe
+    Set Reference Book Title  Proceedings
+    Set Reference Pages  1--9
+    Set Reference Year  2021
+    Click Create Reference
+    Home Page Should Be Open
+    Click  text=A Paper
+    Get Text  body  *=  Book title: Proceedings
+    Get Text  body  *=  Pages: 1--9
+
+View Article Bibtex
+    Go To Add Reference Page
+    Select Reference Type  article
+    Set Reference Title  An Article Study
+    Set Reference Author  Jane Doe
+    Set Reference Journal  A Journal
+    Set Reference Volume  5
+    Set Reference Pages  10--20
+    Set Reference Year  2020
+    Click Create Reference
+    Go To  ${HOME_URL}
+    Click  text="An Article Study"
+    Click  text=View BibTeX
+    Get Text  body  *=  @article
+    Get Text  body  *=  journal = {A Journal}
+
 *** Keywords ***
 Open DOVE From Desktop
     Go To    ${HOME_URL}/desktop

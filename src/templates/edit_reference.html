@@ -7,6 +7,7 @@
 
 <form action="{{ url_for('update_reference') }}" method="post">
     <input type="hidden" name="reference_id" value="{{ reference.id }}">
+    <input type="hidden" name="reference_type" value="{{ reference_type }}">
   <p>
     <label for="title">Title:</label> <br />
     <input type="text" name="title" id="title" value="{{ reference.title }}" maxlength="50" required>
@@ -17,15 +18,45 @@
     <input type="text" name="author" id="author" value="{{ reference.author }}" maxlength="50" required>
   </p>
 
+  {% if reference_type == "article" %}
+  <p>
+    <label for="article-journal">Journal:</label> <br />
+    <input type="text" name="journal" id="article-journal" value="{{ reference.journal }}" maxlength="50" required>
+  </p>
+
+  <p>
+    <label for="article-volume">Volume:</label> <br />
+    <input type="number" name="volume" id="article-volume" value="{{ reference.volume }}" min="1" required>
+  </p>
+
+  <p>
+    <label for="article-pages">Pages:</label> <br />
+    <input type="text" name="pages" id="article-pages" value="{{ reference.pages }}" maxlength="50" required>
+  </p>
+  {% elif reference_type == "inproceeding" %}
+  <p>
+    <label for="inproceeding-booktitle">Book title:</label> <br />
+    <input type="text" name="booktitle" id="inproceeding-booktitle" value="{{ reference.booktitle }}" maxlength="50" required>
+  </p>
+
+  <p>
+    <label for="inproceeding-pages">Pages:</label> <br />
+    <input type="text" name="pages" id="inproceeding-pages" value="{{ reference.pages or '' }}" maxlength="50">
+  </p>
+  {% endif %}
+
   <p>
     <label for="year">Year:</label> <br/>
     <input type="number" name="year" id="year" value="{{ reference.year }}" min="1000" max="2999" required>
   </p>
   
+  {% if reference_type == "book" %}
   <p>
     <label for="tag">Tags:</label> <br/>
-    <input type="text" name = "tag" id = "tag" value="{{ tag }}" maxlength="20" required/>
+    <input type="text" name = "tag" id = "tag" value="{{ tag }}" maxlength="20"/>
   </p>
+  {% endif %}
+
   <input type="submit" value="Update reference"/>
 </form>
 {% endblock %}

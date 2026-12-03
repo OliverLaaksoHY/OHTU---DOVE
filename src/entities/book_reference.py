@@ -1,16 +1,58 @@
-"""Domain entity representing a book reference."""
+"""Domain entity representing a reference of any supported type."""
 
 
 class Reference:
-    """Store the fields belonging to a book reference."""
+    """Store the fields belonging to a reference and build its URLs."""
 
-    def __init__(self, reference_id, title, author, year, tag = None):
+    # pylint: disable=too-few-public-methods,too-many-arguments
+    # pylint: disable=too-many-positional-arguments
+    def __init__(
+        self,
+        id,
+        title,
+        author,
+        year,
+        tag=None,
+        reference_type="book",
+        **extra_fields,
+    ):
         """Initialize a reference with its database fields."""
-        self.id = reference_id
+        # pylint: disable=redefined-builtin
+        self.id = id
         self.title = title
         self.author = author
         self.year = year
         self.tag = tag
+        self.reference_type = reference_type
+        for field, value in extra_fields.items():
+            setattr(self, field, value)
+
+    @property
+    def _type_path(self):
+        """Return the optional type segment for type-specific URLs."""
+        if self.reference_type == "book":
+            return ""
+        return f"/{self.reference_type}"
+
+    @property
+    def reference_url(self):
+        """Return the URL of the reference detail page."""
+        return f"/reference{self._type_path}/{self.id}"
+
+    @property
+    def edit_url(self):
+        """Return the URL of the reference edit page."""
+        return f"/edit_reference{self._type_path}/{self.id}"
+
+    @property
+    def delete_url(self):
+        """Return the URL of the reference delete page."""
+        return f"/delete_reference{self._type_path}/{self.id}"
+
+    @property
+    def bibtex_url(self):
+        """Return the URL of the reference BibTeX page."""
+        return f"/bibtex{self._type_path}/{self.id}"
 
     def __str__(self):
         """Return a readable representation of the reference."""

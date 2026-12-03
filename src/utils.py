@@ -21,3 +21,12 @@ def validate_year_entry(year):
     """Validate that a year is a four-digit value between 1000 and 2999."""
     if not re.search("^[1-2][0-9]{3}$", year):
         raise UserInputError("Year must be an integer between 1000 and 2999")
+
+def validate_tag(tag):
+    """Validate and normalize a tag."""
+    tag = tag.strip()
+
+    if len(tag) > 50:
+        raise UserInputError("Tag is too long")
+
+    return tag

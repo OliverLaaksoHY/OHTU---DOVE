@@ -9,18 +9,21 @@ from bibtex import to_bibtex
 from config import app, test_env
 from db_helper import reset_db
 from repositories.book_reference_repository import (
-    db_add_tag_to_reference,
     db_create_reference,
     db_update_book_reference,
-    db_update_reference_tag,
     get_reference_by_id,
-    get_reference_tag,
     get_references,
     db_delete_reference,
     filter_references,
     get_tags,
 )
+from repositories.tag_repository import(
+    db_add_tag_to_reference,
+    get_reference_tag,
+    db_update_reference_tag
+)
 from utils import UserInputError
+
 
 @app.route("/")
 def index():

@@ -25,7 +25,7 @@ Reset Application And Go To Starting Page
     Go To  ${HOME_URL}
 
 Home Page Should Be Open
-    Get Title  ==  DOVE --- Lähdeviitteiden hallintajärjestelmä
+    Get Title  ==  DOVE – Reference Management System
 
 Add Reference Page Should Be Open
     Get Title  ==  Add Reference

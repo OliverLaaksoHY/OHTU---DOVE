@@ -1,17 +1,17 @@
 {% extends "layout.html" %}
 
 {% block lang %}fi{% endblock %}
-{% block title %}DOVE --- Lähdeviitteiden hallintajärjestelmä{% endblock %}
+{% block title %}DOVE – Reference Management System{% endblock %}
 
 {% block content %}
   <div class="reference-list">
     <table aria-label="Lähdeviitteet">
       <thead>
         <tr>
-          <th scope="col">Teos</th>
-          <th scope="col">Tekijä</th>
-          <th scope="col">Tagit</th>
-          <th scope="col">Vuosi</th>
+          <th scope="col">Title</th>
+          <th scope="col">Author</th>
+          <th scope="col">Tags</th>
+          <th scope="col">Year</th>
         </tr>
       </thead>
       <tbody>
@@ -26,9 +26,9 @@
           <tr>
             <td colspan="4">
               {% if has_active_filters %}
-                Suodattimilla ei löytynyt viitteitä.
+                No references found with the current filters.
               {% else %}
-                Ei tallennettuja viitteitä.
+                No saved references.
               {% endif %}
             </td>
           </tr>
@@ -37,6 +37,6 @@
     </table>
   </div>
   <footer class="dove-actions">
-    <a href="{{ url_for('add_reference') }}">Uusi viite</a>
+    <a href="{{ url_for('add_reference') }}">Add reference</a>
   </footer>
 {% endblock %}

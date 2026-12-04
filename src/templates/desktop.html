@@ -63,10 +63,23 @@
              src="{{ url_for('static', filename='icons/notepad-credits-loading.gif') }}"
              alt="Notepad avaa credits.txt-tiedostoa">
       {% elif request.args.get('app') == 'credits' %}
-      <div class="credits-window">
-        <iframe name="credits-content"
-                title="credits.txt"
+      <section class="credits-window" aria-labelledby="credits-title">
+        <header class="title-bar">
+          <a class="caption-box" href="{{ url_for('desktop') }}"
+             aria-label="Close Notepad" title="Close Notepad">−</a>
+          <h2 id="credits-title">Notepad - credits.txt</h2>
+        </header>
+    
+        <div class="dove-menu-bar notepad-menu" aria-hidden="true">
+          <span><u>F</u>ile</span>
+          <span><u>E</u>dit</span>
+          <span><u>S</u>earch</span>
+          <span><u>H</u>elp</span>
+        </div>
+    
+        <iframe name="credits-content" title="credits.txt"
                 src="{{ url_for('static', filename='credits.txt') }}"></iframe>
+      </section>
       {% endif %}
     </div>
   </main>

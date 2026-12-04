@@ -129,9 +129,9 @@ figcaption {
 
 .credits-window {
   position: absolute;
-  inset: clamp(100px, 1.6vw, 20px);
+  inset: clamp(8px, 5vw, 64px);
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   padding: 3px;
   border: 1px solid black;
   background: silver;
@@ -146,4 +146,20 @@ figcaption {
   border: 1px solid black;
   border-top: 0;
   background: white;
+  color-scheme: only light;
+}
+
+.credits-window .caption-box {
+  justify-self: start;
+  text-decoration: none;
+}
+
+.notepad-menu {
+  background: #c0c0c0;
+  color: #111;
+  font: 1rem/1.4 "MS Sans Serif", Tahoma, sans-serif;
+}
+
+.notepad-menu > span {
+  padding: .15rem .65rem;
 }

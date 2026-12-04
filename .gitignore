@@ -14,3 +14,4 @@ secret.env
 playwright-log.txt
 .coverage
 htmlcov/
+.DS_Store

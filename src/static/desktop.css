@@ -111,3 +111,55 @@ figcaption {
   padding: 1px 4px;
   background: #fff;
 }
+
+.credits-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 90%);
+  height: auto;
+}
+
+.credits-loader img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.credits-window {
+  position: absolute;
+  inset: clamp(8px, 5vw, 64px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: 3px;
+  border: 1px solid black;
+  background: silver;
+  box-shadow: inset 1px 1px white, inset -1px -1px gray, 2px 2px #555;
+}
+
+.credits-window iframe {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid black;
+  border-top: 0;
+  background: white;
+  color-scheme: only light;
+}
+
+.credits-window .caption-box {
+  justify-self: start;
+  text-decoration: none;
+}
+
+.notepad-menu {
+  background: #c0c0c0;
+  color: #111;
+  font: 1rem/1.4 "MS Sans Serif", Tahoma, sans-serif;
+}
+
+.notepad-menu > span {
+  padding: .15rem .65rem;
+}

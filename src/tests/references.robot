@@ -277,6 +277,33 @@ View Article Bibtex
     Get Text  body  *=  @article
     Get Text  body  *=  journal = {A Journal}
 
+Close DOVE From Title Bar
+    Open DOVE From Desktop
+    Click    iframe[name="dove-content"] >>> css=a[aria-label="Close DOVE"]
+    Get Url    ==    ${HOME_URL}/desktop
+    Get Element Count    iframe[name="dove-content"]    ==    0
+
+    Click    .desktop-shortcut >> text=DOVE
+    Get Text    iframe[name="dove-content"] >>> css=h1    ==    DOVE – Viitekirjasto
+
+Close DOVE From File menu
+    Open DOVE From Desktop
+    Click    iframe[name="dove-content"] >>> text=File
+    Click    iframe[name="dove-content"] >>> text=Close DOVE
+    Get Url    ==    ${HOME_URL}/desktop
+    Get Element Count    iframe[name="dove-content"]    ==    0
+
+Resize DOVE Preserves Unfinished Reference Form
+    Open DOVE From Desktop
+    Click    iframe[name="dove-content"] >>> text=Uusi viite
+    Set Reference Title  Unfinished Title
+    Set Reference Author  Unfinished Author
+    Set Reference Year  2023
+    Resize Window  800  600
+    Get Property    id=title    value    ==    Unfinished Title
+    Get Property    id=author    value    ==    Unfinished Author
+    Get Property    id=year    value    ==    2023
+
 *** Keywords ***
 Open DOVE From Desktop
     Go To    ${HOME_URL}/desktop

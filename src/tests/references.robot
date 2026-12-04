@@ -317,6 +317,16 @@ Resize DOVE Preserves Unfinished Reference Form
     Get Property    ${frame} >>> id=author    value    ==    Unfinished Author
     Get Property    ${frame} >>> id=year      value    ==    2023
 
+Close Credits Window From Title Bar
+    Go To    ${HOME_URL}/desktop
+    Click    .desktop-shortcut >> text=credits.txt
+
+    Wait For Elements State    css=.credits-window    visible    timeout=15s
+    Click    css=.credits-window a[aria-label="Close Notepad"]
+
+    Get Url    ==    ${HOME_URL}/desktop
+    Get Element Count    css=.credits-window    ==    0
+
 *** Keywords ***
 Open DOVE From Desktop
     Go To    ${HOME_URL}/desktop

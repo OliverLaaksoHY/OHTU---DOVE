@@ -203,7 +203,7 @@ Edit Article Tags
     Click    input[value="Update reference"]
     Go To    ${HOME_URL}
     Click    text=Tagged Article
-    Get Text    body    *=    Tags: shared, updated
+    Get Text    body    *=    Tagit: shared, updated
 
 Create Reference With Tag
     Go To Add Reference Page
@@ -243,7 +243,7 @@ Create Article Reference
     Get Text  body  *=  Volume: 5
     Get Text  body  *=  Pages: 10--20
     Get Text  body  *=  Year: 2020
-    Get Text  body  *=  Tags: journal-article, research
+    Get Text  body  *=  Tagit: journal-article, research
 
 Create Inproceedings Reference
     Go To Add Reference Page
@@ -259,7 +259,7 @@ Create Inproceedings Reference
     Click  text=A Paper
     Get Text  body  *=  Book title: Proceedings
     Get Text  body  *=  Pages: 1--9
-    Get Text  body  *=  Tags: proceedings
+    Get Text  body  *=  Tagit: proceedings
 
 View Article Bibtex
     Go To Add Reference Page

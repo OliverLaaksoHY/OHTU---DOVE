@@ -8,9 +8,19 @@
 </head>
 <body class="dove-app">
   <header class="dove-title-bar">
-    <span aria-hidden="true">−</span>
+    <a class="dove-caption-link" href="{{ url_for('desktop') }}"
+       target="_parent" aria-label="Sulje DOVE" title="Sulje DOVE">−</a>
+  
     <h1 lang="fi">DOVE – Viitekirjasto</h1>
-    <span aria-hidden="true">▾ ▴</span>
+  
+    <div class="dove-caption-arrows">
+      <a class="dove-caption-link"
+         href="{{ url_for('desktop', app='dove', _anchor='dove-icon') }}"
+         target="_parent" aria-label="Pienennä DOVE" title="Pienennä DOVE">▾</a>
+      <a class="dove-caption-link"
+         href="{{ url_for('desktop', app='dove', _anchor='dove-max') }}"
+         target="_parent" aria-label="Suurenna DOVE" title="Suurenna DOVE">▴</a>
+    </div>
   </header>
   {% block navigation %}
     <nav class="dove-menu-bar" aria-label="Päävalikko" lang="fi">

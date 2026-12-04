@@ -41,7 +41,7 @@
   font-size: 1.15rem;
 }
 
-.dove-title-bar span,
+.dove-caption-link,
 .dove-actions a,
 .dove-app button,
 .dove-app input[type="submit"],
@@ -52,9 +52,21 @@
   box-shadow: var(--raised);
 }
 
-.dove-title-bar span {
+.dove-caption-link{
   align-content: center;
   font-weight: bold;
+}
+
+/* Ylävalikon ja sen valikkopainikkeiden yhteinen tyyli. */
+.dove-caption-link {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.dove-caption-arrows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 /* Ylävalikko ja sen valikkopainikkeet. */

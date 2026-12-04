@@ -289,20 +289,33 @@ Close DOVE From Title Bar
 Close DOVE From File menu
     Open DOVE From Desktop
     Click    iframe[name="dove-content"] >>> text=File
-    Click    iframe[name="dove-content"] >>> text=Close DOVE
+    Click    iframe[name="dove-content"] >>> text=Close
     Get Url    ==    ${HOME_URL}/desktop
     Get Element Count    iframe[name="dove-content"]    ==    0
 
 Resize DOVE Preserves Unfinished Reference Form
     Open DOVE From Desktop
-    Click    iframe[name="dove-content"] >>> text=Uusi viite
-    Set Reference Title  Unfinished Title
-    Set Reference Author  Unfinished Author
-    Set Reference Year  2023
-    Resize Window  800  600
-    Get Property    id=title    value    ==    Unfinished Title
-    Get Property    id=author    value    ==    Unfinished Author
-    Get Property    id=year    value    ==    2023
+    ${frame}=    Set Variable    iframe[name="dove-content"]
+    Click    ${frame} >>> .dove-actions >> text=Uusi viite
+
+    Fill Text    ${frame} >>> id=title     Unfinished Title
+    Fill Text    ${frame} >>> id=author    Unfinished Author
+    Fill Text    ${frame} >>> id=year      2023
+
+    ${original_width}=     Get BoundingBox    css=.dove-window    width
+    ${original_height}=    Get BoundingBox    css=.dove-window    height
+
+    Click    ${frame} >>> css=a[aria-label="Maximize"]
+    Get BoundingBox    css=.dove-window    width     >    ${original_width}
+    Get BoundingBox    css=.dove-window    height    >    ${original_height}
+
+    Click    ${frame} >>> css=a[aria-label="Minimize"]
+    Get BoundingBox    css=.dove-window    width     ==    ${original_width}
+    Get BoundingBox    css=.dove-window    height    ==    ${original_height}
+
+    Get Property    ${frame} >>> id=title     value    ==    Unfinished Title
+    Get Property    ${frame} >>> id=author    value    ==    Unfinished Author
+    Get Property    ${frame} >>> id=year      value    ==    2023
 
 *** Keywords ***
 Open DOVE From Desktop

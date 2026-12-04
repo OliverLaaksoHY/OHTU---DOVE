@@ -83,6 +83,10 @@ body {
   background: white;
 }
 
+#dove-max:target {
+  inset: 0;
+}
+
 .desktop-shortcut {
   display: grid;
   justify-items: center;

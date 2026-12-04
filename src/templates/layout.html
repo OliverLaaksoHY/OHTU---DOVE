@@ -8,9 +8,19 @@
 </head>
 <body class="dove-app">
   <header class="dove-title-bar">
-    <span aria-hidden="true">−</span>
+    <a class="dove-caption-link" href="{{ url_for('desktop') }}"
+       target="_parent" aria-label="Close DOVE" title="Close DOVE">−</a>
+  
     <h1 lang="fi">DOVE – Viitekirjasto</h1>
-    <span aria-hidden="true">▾ ▴</span>
+  
+    <div class="dove-caption-arrows">
+      <a class="dove-caption-link"
+         href="{{ url_for('desktop', app='dove', _anchor='dove-icon') }}"
+         target="_parent" aria-label="Minimize" title="Minimize">▾</a>
+      <a class="dove-caption-link"
+         href="{{ url_for('desktop', app='dove', _anchor='dove-max') }}"
+         target="_parent" aria-label="Maximize" title="Maximize">▴</a>
+    </div>
   </header>
   {% block navigation %}
     <nav class="dove-menu-bar" aria-label="Päävalikko" lang="fi">
@@ -18,6 +28,7 @@
       <ul class="dove-menu" id="file-menu" popover>
         <li><a href="{{ url_for('index') }}">Viitekirjasto</a></li>
         <li><a href="{{ url_for('add_reference') }}">Uusi viite</a></li>
+        <li><a href="{{ url_for('desktop') }}" target="_parent">Close</a></li>
       </ul>
       {% if request.endpoint == "index" %}
         <button type="button" popovertarget="reference-filter">Suodatus</button>

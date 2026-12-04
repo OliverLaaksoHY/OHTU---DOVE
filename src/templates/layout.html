@@ -18,6 +18,7 @@
       <ul class="dove-menu" id="file-menu" popover>
         <li><a href="{{ url_for('index') }}">Viitekirjasto</a></li>
         <li><a href="{{ url_for('add_reference') }}">Uusi viite</a></li>
+        <li><a href="{{ url_for('desktop') }}" target="_parent">Close</a></li>
       </ul>
       {% if request.endpoint == "index" %}
         <button type="button" popovertarget="reference-filter">Suodatus</button>

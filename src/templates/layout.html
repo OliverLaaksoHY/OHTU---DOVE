@@ -11,7 +11,7 @@
     <a class="dove-caption-link" href="{{ url_for('desktop') }}"
        target="_parent" aria-label="Close DOVE" title="Close DOVE">−</a>
   
-    <h1 lang="fi">DOVE – Viitekirjasto</h1>
+    <h1 lang="fi">DOVE – Reference Management System</h1>
   
     <div class="dove-caption-arrows">
       <a class="dove-caption-link"
@@ -26,23 +26,23 @@
     <nav class="dove-menu-bar" aria-label="Päävalikko" lang="fi">
       <button type="button" lang="en" popovertarget="file-menu"><u>F</u>ile</button>
       <ul class="dove-menu" id="file-menu" popover>
-        <li><a href="{{ url_for('index') }}">Viitekirjasto</a></li>
-        <li><a href="{{ url_for('add_reference') }}">Uusi viite</a></li>
+        <li><a href="{{ url_for('index') }}">Reference Library</a></li>
+        <li><a href="{{ url_for('add_reference') }}">Add Reference</a></li>
         <li><a href="{{ url_for('desktop') }}" target="_parent">Close</a></li>
       </ul>
       {% if request.endpoint == "index" %}
-        <button type="button" popovertarget="reference-filter">Suodatus</button>
+        <button type="button" popovertarget="reference-filter">Filter</button>
         <form class="dove-filter-popover" id="reference-filter" method="get"
               action="{{ url_for('index') }}" popover>
-          <h2>Suodata viitteitä</h2>
-          <label for="from-year">Vuodesta</label>
+          <h2>Filter References</h2>
+          <label for="from-year">From year</label>
           <input type="number" id="from-year" name="from_year"
                  min="1000" max="2999" value="{{ from_year }}">
-          <label for="to-year">Vuoteen</label>
+          <label for="to-year">To year</label>
           <input type="number" id="to-year" name="to_year"
                  min="1000" max="2999" value="{{ to_year }}">
           <fieldset>
-            <legend>Kategoriat ja tagit</legend>
+            <legend>Tags</legend>
             {% for tag in available_tags %}
               <label>
                 <input type="checkbox" name="tags" value="{{ tag }}"
@@ -50,12 +50,12 @@
                 {{ tag }}
               </label>
             {% else %}
-              <p>Viitteille ei ole vielä lisätty kategorioita tai tageja.</p>
+              <p>References do not have any categories or tags yet.</p>
             {% endfor %}
           </fieldset>
           <div class="dove-filter-actions">
-            <button type="submit">Käytä suodattimia</button>
-            <a href="{{ url_for('index') }}">Tyhjennä suodattimet</a>
+            <button type="submit">Apply filters</button>
+            <a href="{{ url_for('index') }}">Clear filters</a>
           </div>
         </form>
       {% endif %}

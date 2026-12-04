@@ -17,20 +17,20 @@ Set Tag
 
 *** Test Cases ***
 Open Add Reference Page
-    Click  .dove-actions >> text=Uusi viite
+    Click  .dove-actions >> text=Add reference
     Add Reference Page Should Be Open
 
 Open File Menu From Library And Reference Details
     Create Reference    Dune    Frank Herbert    1965
     Go To    ${HOME_URL}
     Click    text=File
-    Click    id=file-menu >> text=Uusi viite
+    Click    id=file-menu >> text=Add Reference
     Add Reference Page Should Be Open
     Click    text=File
-    Click    id=file-menu >> text=Viitekirjasto
+    Click    id=file-menu >> text=Reference Library
     Click    text=Dune
     Click    text=File
-    Click    id=file-menu >> text=Viitekirjasto
+    Click    id=file-menu >> text=Reference Library
     Home Page Should Be Open
 
 Create Reference
@@ -109,7 +109,7 @@ Remove Reference
     Click    input[name="delete"]
     Home Page Should Be Open
     Get Element Count    css=tbody a[href^="/reference/"]    ==    0
-    Get Text    body    *=    Ei tallennettuja viitteitä.
+    Get Text    body    *=    No saved references.
 
 View BibTeX Entry
     Create Reference    The Hobbit    J. R. R. Tolkien    1937
@@ -129,10 +129,10 @@ Filter References By Year Range
     Create Reference    The Hobbit    J. R. R. Tolkien    1937
     Create Reference    Dune    Frank Herbert    1965
     Open DOVE From Desktop
-    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Click    iframe[name="dove-content"] >>> text="Filter"
     Fill Text    iframe[name="dove-content"] >>> id=from-year    1937
     Fill Text    iframe[name="dove-content"] >>> id=to-year    1937
-    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Click    iframe[name="dove-content"] >>> text=Apply filters
     Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
     Get Text    iframe[name="dove-content"] >>> css=tbody    *=    The Hobbit
 
@@ -140,22 +140,22 @@ Clear Reference Filters
     Create Reference    The Hobbit    J. R. R. Tolkien    1937
     Create Reference    Dune    Frank Herbert    1965
     Open DOVE From Desktop
-    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Click    iframe[name="dove-content"] >>> text="Filter"
     Fill Text    iframe[name="dove-content"] >>> id=from-year    1950
-    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Click    iframe[name="dove-content"] >>> text=Apply filters
     Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
-    Click    iframe[name="dove-content"] >>> text=Suodatus
-    Click    iframe[name="dove-content"] >>> text=Tyhjennä suodattimet
+    Click    iframe[name="dove-content"] >>> text="Filter"
+    Click    iframe[name="dove-content"] >>> text=Clear filters
     Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    2
 
 Filter References By Tag
     Create Reference    Dune    Frank Herbert    1965    science-fiction
     Create Reference    The Hobbit    J. R. R. Tolkien    1937
     Open DOVE From Desktop
-    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Click    iframe[name="dove-content"] >>> text="Filter"
     Get Element Count    iframe[name="dove-content"] >>> css=input[name="tags"][value="science-fiction"]    ==    1
     Check Checkbox    iframe[name="dove-content"] >>> css=input[name="tags"][value="science-fiction"]
-    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Click    iframe[name="dove-content"] >>> text=Apply filters
     Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
     Get Text    iframe[name="dove-content"] >>> css=tbody    *=    Dune
 
@@ -181,9 +181,9 @@ Filter References By Tag Across Reference Types
     Set Tag    shared-tag, proceedings-only
     Click Create Reference
     Open DOVE From Desktop
-    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Click    iframe[name="dove-content"] >>> text="Filter"
     Check Checkbox    iframe[name="dove-content"] >>> css=input[name="tags"][value="shared-tag"]
-    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Click    iframe[name="dove-content"] >>> text=Apply filters
     Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    3
 
 Edit Article Tags
@@ -203,7 +203,7 @@ Edit Article Tags
     Click    input[value="Update reference"]
     Go To    ${HOME_URL}
     Click    text=Tagged Article
-    Get Text    body    *=    Tagit: shared, updated
+    Get Text    body    *=    Tag: shared, updated
 
 Create Reference With Tag
     Go To Add Reference Page
@@ -243,7 +243,7 @@ Create Article Reference
     Get Text  body  *=  Volume: 5
     Get Text  body  *=  Pages: 10--20
     Get Text  body  *=  Year: 2020
-    Get Text  body  *=  Tagit: journal-article, research
+    Get Text  body  *=  Tag: journal-article, research
 
 Create Inproceedings Reference
     Go To Add Reference Page
@@ -259,7 +259,7 @@ Create Inproceedings Reference
     Click  text=A Paper
     Get Text  body  *=  Book title: Proceedings
     Get Text  body  *=  Pages: 1--9
-    Get Text  body  *=  Tagit: proceedings
+    Get Text  body  *=  Tag: proceedings
 
 View Article Bibtex
     Go To Add Reference Page
@@ -284,7 +284,7 @@ Close DOVE From Title Bar
     Get Element Count    iframe[name="dove-content"]    ==    0
 
     Click    .desktop-shortcut >> text=DOVE
-    Get Text    iframe[name="dove-content"] >>> css=h1    ==    DOVE – Viitekirjasto
+    Get Text    iframe[name="dove-content"] >>> css=h1    ==    DOVE – Reference Management System
 
 Close DOVE From File menu
     Open DOVE From Desktop
@@ -296,7 +296,7 @@ Close DOVE From File menu
 Resize DOVE Preserves Unfinished Reference Form
     Open DOVE From Desktop
     ${frame}=    Set Variable    iframe[name="dove-content"]
-    Click    ${frame} >>> .dove-actions >> text=Uusi viite
+    Click    ${frame} >>> .dove-actions >> text=Add reference
 
     Fill Text    ${frame} >>> id=title     Unfinished Title
     Fill Text    ${frame} >>> id=author    Unfinished Author

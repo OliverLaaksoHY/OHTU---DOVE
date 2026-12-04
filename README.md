@@ -1,7 +1,7 @@
 # OHTU---DOVE
 
 ## Link to OKD: 
-[App in OKD](https://route-ohjelmistotuotanto-lahiopetus-2026-14.ext.okd-cs-test-0.k8s.cs.helsinki.fi/desktop)
+[App in OKD](https://route-ohjelmistotuotanto-lahiopetus-2026-14.ext.okd-cs-test-0.k8s.cs.helsinki.fi/desktop) <br>
 [Coverage report](https://oliverlaaksohy.github.io/OHTU---DOVE/)
 ## Team rules:
 [Team rules](https://github.com/OliverLaaksoHY/OHTU---DOVE/blob/main/pelisaannot.md)

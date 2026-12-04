@@ -12,3 +12,5 @@ report.html
 possu.sh
 secret.env
 playwright-log.txt
+.coverage
+htmlcov/

@@ -1,0 +1,8 @@
+[run]
+source = src
+branch = True
+omit =
+    src/tests/*
+    src/AppLibrary.py
+    src/index.py
+    src/ohtu_dove/__init__.py

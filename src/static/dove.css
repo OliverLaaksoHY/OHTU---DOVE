@@ -249,3 +249,38 @@
 .dove-app pre {
   overflow-x: auto;
 }
+
+.dove-toolbar {
+  display: flex;
+  gap: 3px;
+  padding: 3px 4px;
+  border-bottom: 1px solid #555;
+}
+
+.dove-toolbar a,
+.dove-toolbar button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  border: 1px solid #444;
+  background: var(--silver);
+  box-shadow: var(--raised);
+}
+
+.dove-toolbar img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.dove-toolbar button:disabled img {
+  filter: grayscale(100%);
+  opacity: 0.4;
+}
+
+.dove-toolbar a:active {
+  box-shadow: inset 1px 1px #555, inset -1px -1px white;
+}

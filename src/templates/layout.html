@@ -62,6 +62,7 @@
       {% endif %}
     </nav>
   {% endblock %}
+  {% block toolbar %}{% endblock %}
   <main class="dove-body">
     {% for message in get_flashed_messages() %}
       <p class="info" role="alert">{{ message }}</p>

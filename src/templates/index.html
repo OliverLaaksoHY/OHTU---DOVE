@@ -2,7 +2,9 @@
 
 {% block lang %}fi{% endblock %}
 {% block title %}DOVE – Reference Management System{% endblock %}
-
+{% block toolbar %}
+  {% include "toolbar.html" %}
+{% endblock %}
 {% block content %}
   <div class="reference-list">
     <table aria-label="Lähdeviitteet">

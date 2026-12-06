@@ -65,7 +65,7 @@ Edit Reference Saves Changes To The Selected Book
     Go To    ${HOME_URL}
     Click    text=The Hobit
     ${book_url}=    Get Url
-    Click    text=Edit reference
+    Click    css=.dove-toolbar a[aria-label="Edit reference"]
     Get Property    id=title    value    ==    The Hobit
     Get Property    id=author    value    ==    J. Tolkien
     Get Property    id=year    value    ==    1936
@@ -90,7 +90,7 @@ Edit Reference Rejects Blank Author
     Go To    ${HOME_URL}
     Click    text=Dune
     ${book_url}=    Get Url
-    Click    text=Edit reference
+    Click    css=.dove-toolbar a[aria-label="Edit reference"]
     Set Reference Title    Changed title
     Set Reference Author    ${SPACE}
     Click    input[value="Update reference"]
@@ -103,7 +103,7 @@ Remove Reference
     Create Reference    Dune    Frank Herbert    1965
     Go To    ${HOME_URL}
     Click    text=Dune
-    Click    text=Delete
+    Click    css=.dove-toolbar a[aria-label="Delete"]
     Get Title    ==    Delete Reference
     Get Text    body    *=    Are you sure you want to delete this reference?
     Click    input[name="delete"]
@@ -115,7 +115,7 @@ View BibTeX Entry
     Create Reference    The Hobbit    J. R. R. Tolkien    1937
     Go To    ${HOME_URL}
     Click    text=The Hobbit
-    Click    text=View BibTeX
+    Click    css=.dove-toolbar a[aria-label="View BibTeX"]
     Get Text    pre    *=    @book{tolkien1937
     Get Text    pre    *=    title = {The Hobbit}
     Get Text    pre    *=    author = {J. R. R. Tolkien}
@@ -197,7 +197,7 @@ Edit Article Tags
     Click Create Reference
     Go To    ${HOME_URL}
     Click    text=Tagged Article
-    Click    text=Edit reference
+    Click    css=.dove-toolbar a[aria-label="Edit reference"]
     Get Property    id=tags    value    ==    original
     Set Tag    updated, shared
     Click    input[value="Update reference"]
@@ -273,7 +273,7 @@ View Article Bibtex
     Click Create Reference
     Go To  ${HOME_URL}
     Click  text="An Article Study"
-    Click  text=View BibTeX
+    Click    css=.dove-toolbar a[aria-label="View BibTeX"]
     Get Text  body  *=  @article
     Get Text  body  *=  journal = {A Journal}
 

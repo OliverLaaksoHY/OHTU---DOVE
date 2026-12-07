@@ -27,8 +27,8 @@
         {% else %}
           <tr>
             <td colspan="4">
-              {% if has_active_filters %}
-                No references found with the current filters.
+              {% if has_active_search_or_filters %}
+                No references found for your search or filters.
               {% else %}
                 No saved references.
               {% endif %}

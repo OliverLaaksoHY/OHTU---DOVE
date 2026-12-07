@@ -1,0 +1,40 @@
+{% set files = [
+    ('README.TXT', 1),
+    ('NYANCAT.MOV', 2011),
+    ('FINAL.BIB', 12),
+    ('FINAL2.BIB', 12),
+    ('BADGER.MOV', 2003),
+    ('KRNL386.EXE', 482),
+    ('FINALNYT.BIB', 12),
+    ('L33TSPK.DIC', 1998),
+    ('OIKEAFIN.BIB', 12),
+    ('AYBABTU.MOV', 1998),
+    ('RICKROLL.AVI', 2067)
+  ] %}
+  
+  <section class="trash-window" aria-labelledby="trash-title">
+    <header class="title-bar">
+      <a class="caption-box" href="{{ url_for('desktop') }}"
+         aria-label="Close Trashcan" title="Close Trashcan">−</a>
+      <h2 id="trash-title">Trashcan 0.1</h2>
+    </header>
+  
+    <p class="trash-path">C:\WINDOWS\SYSTEM</p>
+  
+    <ul class="trash-files" aria-label="Deleted files">
+      {% for name, size in files %}
+        <li>
+          {% if name == 'RICKROLL.AVI' %}
+          <a class="trash-file-link"
+            href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            target="_blank" rel="noopener noreferrer">{{ name }}</a>
+          {% else %}
+          <span>{{ name }}</span>
+          {% endif %}
+          <span>{{ size }} KB</span>
+        </li>
+      {% endfor %}
+    </ul>
+  
+    <footer class="trash-status">{{ files|length }} files</footer>
+  </section>

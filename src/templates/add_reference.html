@@ -9,6 +9,18 @@
 {% block content %}
 <h2>Add Reference</h2>
 
+<button type="button" id="search-doi-button">Search DOI</button>
+<dialog class="doi-search-dialog" id="doi-search-dialog"
+        aria-labelledby="doi-dialog-title">
+  <form action="/search_doi" method="post">
+    <h3 id="doi-dialog-title">Search by DOI</h3>
+    <label for="doi-input">DOI identifier:</label>
+    <input type="text" name="doi" id="doi-input" required>
+    <button type="submit">Fetch metadata</button>
+    <button type="button" id="cancel-doi-search">Cancel</button>
+  </form>
+</dialog>
+
 <form action="/create_reference" method="post" enctype ="multipart/form-data">
   <p>
     <label for="reference_type">Reference type:</label> <br />
@@ -21,30 +33,35 @@
 
   <p>
     <label for="title">Title:</label> <br />
-    <input type="text" name = "title" id ="title" maxlength="50" required/>
+    <input type="text" name="title" id="title" maxlength="100"
+           value="{{ form_data.get('title', '') }}" required/>
   </p>
   
   <p>
     <label for="author">Author:</label> <br />
-    <input type="text" name = "author" id ="author" maxlength="50" required/>
+    <input type="text" name="author" id="author" maxlength="50"
+           value="{{ form_data.get('author', '') }}" required/>
   </p>
 
   <div class="reference-fields" data-reference-type="article" {% if reference_type != "article" %}hidden{% endif %}>
     <p>
       <label for="article-journal">Journal:</label> <br />
       <input type="text" name="journal" id="article-journal" maxlength="50" required
+             value="{{ form_data.get('journal', '') }}"
              {% if reference_type != "article" %}disabled{% endif %}/>
     </p>
 
     <p>
       <label for="article-volume">Volume:</label> <br />
       <input type="number" name="volume" id="article-volume" required
+             value="{{ form_data.get('volume', '') }}"
              {% if reference_type != "article" %}disabled{% endif %}/>
     </p>
 
     <p>
       <label for="article-pages">Pages:</label> <br />
       <input type="text" name="pages" id="article-pages" maxlength="50" required
+             value="{{ form_data.get('pages', '') }}"
              {% if reference_type != "article" %}disabled{% endif %}/>
     </p>
   </div>
@@ -53,24 +70,28 @@
     <p>
       <label for="inproceeding-booktitle">Book title:</label> <br />
       <input type="text" name="booktitle" id="inproceeding-booktitle" maxlength="50" required
+             value="{{ form_data.get('booktitle', '') }}"
              {% if reference_type != "inproceeding" %}disabled{% endif %}/>
     </p>
 
     <p>
       <label for="inproceeding-pages">Pages:</label> <br />
       <input type="text" name="pages" id="inproceeding-pages" maxlength="50"
+             value="{{ form_data.get('pages', '') }}"
              {% if reference_type != "inproceeding" %}disabled{% endif %}/>
     </p>
   </div>
 
   <p>
     <label for="year">Year:</label> <br/>
-    <input type="number" name = "year" id = "year" pattern="[1-2][0-9]{3} required"/>
+    <input type="number" name="year" id="year"
+           value="{{ form_data.get('year', '') }}" required/>
   </p>
 
   <p>
     <label for="tags">Tags (comma-separated):</label> <br/>
-    <input type="text" name="tags" id="tags"/>
+    <input type="text" name="tags" id="tags"
+           value="{{ form_data.get('tags', '') }}"/>
   </p>
   
   <input type="submit" value="Upload reference"/>
@@ -79,6 +100,14 @@
 <script>
   const referenceTypeSelect = document.getElementById("reference_type");
   const referenceFieldGroups = document.querySelectorAll(".reference-fields");
+  const doiDialog = document.getElementById("doi-search-dialog");
+
+  document.getElementById("search-doi-button").addEventListener("click", () => {
+    doiDialog.showModal();
+  });
+  document.getElementById("cancel-doi-search").addEventListener("click", () => {
+    doiDialog.close();
+  });
 
   function updateReferenceFields() {
     referenceFieldGroups.forEach((group) => {

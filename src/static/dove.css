@@ -18,7 +18,8 @@
   --navy: #000080;
   --raised: inset 1px 1px #fff, inset -1px -1px #555;
   margin: 0;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--silver);
@@ -93,8 +94,37 @@
 }
 
 [popovertarget="reference-filter"] {
-  margin-left: auto;
   anchor-name: --reference-filter-button;
+}
+
+.dove-search-form {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.dove-search-form input {
+  box-sizing: border-box;
+  width: clamp(6rem, 22vw, 14rem);
+  min-width: 0;
+  padding: .2rem .35rem;
+  font: inherit;
+}
+
+.dove-search-form button {
+  padding: .15rem .5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .dove-filter-popover {
@@ -153,7 +183,7 @@
   top: anchor(bottom);
   left: anchor(left);
   box-sizing: border-box;
-  width: min(9rem, calc(100vw - .5rem));
+  width: min(10rem, calc(100vw - .5rem));
   overflow-wrap: anywhere;
   margin: 0;
   padding: 2px;
@@ -183,6 +213,8 @@
   flex-direction: column;
   gap: .75rem;
   padding: clamp(.5rem, 2vw, 1rem);
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .dove-body > :is(p, h2, pre) {
@@ -248,4 +280,39 @@
 
 .dove-app pre {
   overflow-x: auto;
+}
+
+.dove-toolbar {
+  display: flex;
+  gap: 3px;
+  padding: 3px 4px;
+  border-bottom: 1px solid #555;
+}
+
+.dove-toolbar a,
+.dove-toolbar button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  border: 1px solid #444;
+  background: var(--silver);
+  box-shadow: var(--raised);
+}
+
+.dove-toolbar img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.dove-toolbar button:disabled img {
+  filter: grayscale(100%);
+  opacity: 0.25;
+}
+
+.dove-toolbar a:active {
+  box-shadow: inset 1px 1px #555, inset -1px -1px white;
 }

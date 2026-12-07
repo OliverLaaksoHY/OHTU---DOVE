@@ -18,6 +18,7 @@ from repositories.reference_repository import (
     db_delete_reference,
     filter_references,
     get_tags,
+    search_references,
 )
 from repositories.tag_repository import (
     get_reference_tag,
@@ -196,7 +197,8 @@ def _delete_reference(reference_type, reference_id):
 
 @app.route("/")
 def index():
-    """Render references matching the selected year and tag filters."""
+    """Render references matching the search and selected filters."""
+    search_query = request.args.get("search", "").strip()
     from_year = request.args.get("from_year", "").strip()
     to_year = request.args.get("to_year", "").strip()
     try:
@@ -220,7 +222,14 @@ def index():
     selected_tags = [
         tag.strip() for tag in request.args.getlist("tags") if tag.strip()
     ]
-    if from_year_value is not None or to_year_value is not None or selected_tags:
+    if search_query:
+        references = search_references(
+            search_query,
+            from_year_value,
+            to_year_value,
+            selected_tags,
+        )
+    elif from_year_value is not None or to_year_value is not None or selected_tags:
         references = filter_references(
             from_year_value,
             to_year_value,
@@ -233,9 +242,12 @@ def index():
         references=references,
         available_tags=available_tags,
         selected_tags=selected_tags,
+        search_query=search_query,
         from_year=from_year,
         to_year=to_year,
-        has_active_filters=bool(from_year or to_year or selected_tags),
+        has_active_search_or_filters=bool(
+            search_query or from_year or to_year or selected_tags
+        ),
     )
 
 @app.route("/add_reference")

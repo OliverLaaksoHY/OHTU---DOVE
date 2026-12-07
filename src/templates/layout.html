@@ -32,9 +32,28 @@
         <li><a href="{{ url_for('desktop') }}" target="_parent">Close</a></li>
       </ul>
       {% if request.endpoint == "index" %}
+        <form class="dove-search-form" method="get"
+              action="{{ url_for('index') }}" role="search">
+          <label class="visually-hidden" for="reference-search">Search references</label>
+          <input type="search" id="reference-search" name="search"
+                 value="{{ search_query }}" placeholder="Search references">
+          {% if from_year %}
+            <input type="hidden" name="from_year" value="{{ from_year }}">
+          {% endif %}
+          {% if to_year %}
+            <input type="hidden" name="to_year" value="{{ to_year }}">
+          {% endif %}
+          {% for tag in selected_tags %}
+            <input type="hidden" name="tags" value="{{ tag }}">
+          {% endfor %}
+          <button type="submit">Search</button>
+        </form>
         <button type="button" popovertarget="reference-filter">Filter</button>
         <form class="dove-filter-popover" id="reference-filter" method="get"
               action="{{ url_for('index') }}" popover>
+          {% if search_query %}
+            <input type="hidden" name="search" value="{{ search_query }}">
+          {% endif %}
           <h2>Filter References</h2>
           <label for="from-year">From year</label>
           <input type="number" id="from-year" name="from_year"
@@ -62,6 +81,7 @@
       {% endif %}
     </nav>
   {% endblock %}
+  {% block toolbar %}{% endblock %}
   <main class="dove-body">
     {% for message in get_flashed_messages() %}
       <p class="info" role="alert">{{ message }}</p>

@@ -1,8 +1,10 @@
 {% extends "layout.html" %}
 
 {% block lang %}fi{% endblock %}
-{% block title %}DOVE – Reference Library{% endblock %}
-
+{% block title %}DOVE – Reference Management System{% endblock %}
+{% block toolbar %}
+  {% include "toolbar.html" %}
+{% endblock %}
 {% block content %}
   <div class="reference-list">
     <table aria-label="Lähdeviitteet">
@@ -25,8 +27,8 @@
         {% else %}
           <tr>
             <td colspan="4">
-              {% if has_active_filters %}
-                No references found with the current filters.
+              {% if has_active_search_or_filters %}
+                No references found for your search or filters.
               {% else %}
                 No saved references.
               {% endif %}

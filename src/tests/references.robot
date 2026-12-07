@@ -20,6 +20,14 @@ Open Add Reference Page
     Click  .dove-actions >> text=Add reference
     Add Reference Page Should Be Open
 
+Search DOI Dialog Submits Identifier
+    Go To Add Reference Page
+    Click    id=search-doi-button
+    Wait For Elements State    id=doi-search-dialog    visible
+    Fill Text    id=doi-input    not-a-doi
+    Click    css=#doi-search-dialog button[type="submit"]
+    Get Text    css=.info    ==    Enter a valid DOI identifier.
+
 Open File Menu From Library And Reference Details
     Create Reference    Dune    Frank Herbert    1965
     Go To    ${HOME_URL}

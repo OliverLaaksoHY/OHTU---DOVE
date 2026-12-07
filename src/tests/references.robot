@@ -327,6 +327,60 @@ Close Credits Window From Title Bar
     Get Url    ==    ${HOME_URL}/desktop
     Get Element Count    css=.credits-window    ==    0
 
+Search Results Are Ranked By Relevance
+    Create Reference    Needle    Unrelated Author    2001
+    Create Reference    Needle Starts Here    Unrelated Author    2002
+    Create Reference    A Needle Story    Unrelated Author    2003
+    Create Reference    Author Match    Needle Person    2004
+    Go To Add Reference Page
+    Select Reference Type    article
+    Set Reference Title    Journal Match
+    Set Reference Author    Other Person
+    Set Reference Journal    Needle Journal
+    Set Reference Volume    5
+    Set Reference Pages    10--20
+    Set Reference Year    2020
+    Click Create Reference
+    Open DOVE From Desktop
+    Get Element Count    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    ==    1
+    Get Text    iframe[name="dove-content"] >>> css=form.dove-search-form button    ==    Search
+    Get Element Count    iframe[name="dove-content"] >>> css=form.dove-search-form + button[popovertarget="reference-filter"]    ==    1
+    Fill Text    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    NEEDLE
+    Click    iframe[name="dove-content"] >>> css=form.dove-search-form button
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody tr    ==    5
+    Get Text    iframe[name="dove-content"] >>> css=tbody tr:nth-child(1) a[href^="/reference/"]    ==    Needle
+    Get Text    iframe[name="dove-content"] >>> css=tbody tr:nth-child(2) a[href^="/reference/"]    ==    Needle Starts Here
+    Get Text    iframe[name="dove-content"] >>> css=tbody tr:nth-child(3) a[href^="/reference/"]    ==    A Needle Story
+    Get Text    iframe[name="dove-content"] >>> css=tbody tr:nth-child(4) a[href^="/reference/"]    ==    Author Match
+    Get Text    iframe[name="dove-content"] >>> css=tbody tr:nth-child(5) a[href^="/reference/"]    ==    Journal Match
+
+Search Handles Punctuation And No Results
+    Create Reference    C++ Reference Guide    Jane Doe    2024
+    Open DOVE From Desktop
+    Fill Text    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    C++
+    Click    iframe[name="dove-content"] >>> css=form.dove-search-form button
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
+    Get Text    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    C++ Reference Guide
+    Fill Text    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    no-such-reference
+    Click    iframe[name="dove-content"] >>> css=form.dove-search-form button
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    0
+    Get Text    iframe[name="dove-content"] >>> css=tbody    *=    No references found for your search or filters.
+
+Search Combines With Year And Tag Filters
+    Create Reference    Solar Guide    Jane Doe    2020    research
+    Create Reference    Solar Manual    Jane Doe    2018    research
+    Create Reference    Solar Notes    Jane Doe    2020    notes
+    Open DOVE From Desktop
+    Fill Text    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    Solar
+    Click    iframe[name="dove-content"] >>> css=form.dove-search-form button
+    Click    iframe[name="dove-content"] >>> css=button[popovertarget="reference-filter"]
+    Fill Text    iframe[name="dove-content"] >>> id=from-year    2020
+    Check Checkbox    iframe[name="dove-content"] >>> css=input[name="tags"][value="research"]
+    Click    iframe[name="dove-content"] >>> text=Apply filters
+    Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
+    Get Text    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    Solar Guide
+    Get Property    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    value    ==    Solar
+
 *** Keywords ***
 Open DOVE From Desktop
     Go To    ${HOME_URL}/desktop

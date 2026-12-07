@@ -93,8 +93,37 @@
 }
 
 [popovertarget="reference-filter"] {
-  margin-left: auto;
   anchor-name: --reference-filter-button;
+}
+
+.dove-search-form {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.dove-search-form input {
+  box-sizing: border-box;
+  width: clamp(6rem, 22vw, 14rem);
+  min-width: 0;
+  padding: .2rem .35rem;
+  font: inherit;
+}
+
+.dove-search-form button {
+  padding: .15rem .5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .dove-filter-popover {

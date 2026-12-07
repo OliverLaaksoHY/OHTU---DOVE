@@ -117,6 +117,29 @@
   padding: .15rem .5rem;
 }
 
+.doi-search-dialog {
+  box-sizing: border-box;
+  width: min(28rem, calc(100vw - 2rem));
+  border: 1px solid #444;
+  background: var(--silver);
+  color: inherit;
+  box-shadow: var(--raised), 2px 2px #444;
+}
+
+.doi-search-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.doi-search-dialog form {
+  display: grid;
+  gap: .5rem;
+}
+
+.doi-search-dialog h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -230,18 +253,31 @@
 
 .reference-list table {
   width: 100%;
+  table-layout: fixed;
   border-spacing: 0;
   text-align: left;
+}
+
+.reference-list th:nth-child(1) {
+  width: 35%;
+}
+
+.reference-list th:nth-child(2) {
+  width: 25%;
+}
+
+.reference-list th:nth-child(3) {
+  width: 28%;
+}
+
+.reference-list th:nth-child(4) {
+  width: 12%;
 }
 
 .reference-list th,
 .reference-list td {
   padding: .3rem clamp(.3rem, 1vw, .75rem);
   overflow-wrap: anywhere;
-}
-
-.reference-list th:last-child {
-  width: 5ch;
 }
 
 .reference-list td a {

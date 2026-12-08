@@ -201,6 +201,11 @@
   color: inherit;
 }
 
+[popovertarget="reference-filter"] {
+  anchor-name: --reference-filter-button;
+  margin-left: auto;
+}
+
 .dove-menu {
   inset: auto;
   top: anchor(bottom);
@@ -325,8 +330,8 @@
   border-bottom: 1px solid #555;
 }
 
-.dove-toolbar a,
-.dove-toolbar button {
+.dove-toolbar > a,
+.dove-toolbar > button {
   display: grid;
   place-items: center;
   box-sizing: border-box;

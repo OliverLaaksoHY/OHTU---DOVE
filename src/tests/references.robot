@@ -352,7 +352,7 @@ Search Results Are Ranked By Relevance
     Open DOVE From Desktop
     Get Element Count    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    ==    1
     Get Text    iframe[name="dove-content"] >>> css=form.dove-search-form button    ==    Search
-    Get Element Count    iframe[name="dove-content"] >>> css=form.dove-search-form + button[popovertarget="reference-filter"]    ==    1
+    Get Element Count    iframe[name="dove-content"] >>> css=.dove-toolbar > form.dove-search-form    ==    1
     Fill Text    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    NEEDLE
     Click    iframe[name="dove-content"] >>> css=form.dove-search-form button
     Get Element Count    iframe[name="dove-content"] >>> css=tbody tr    ==    5

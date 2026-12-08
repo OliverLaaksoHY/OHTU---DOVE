@@ -107,14 +107,14 @@
 
 .dove-search-form input {
   box-sizing: border-box;
-  width: clamp(6rem, 22vw, 14rem);
+  width: clamp(4rem, 19vw, 14rem);
   min-width: 0;
-  padding: .2rem .35rem;
+  padding: .2rem .25rem;
   font: inherit;
 }
 
 .dove-search-form button {
-  padding: .15rem .5rem;
+  padding: .15rem .15rem;
 }
 
 .doi-search-dialog {

@@ -157,7 +157,7 @@
   top: anchor(bottom);
   right: anchor(right);
   box-sizing: border-box;
-  width: min(22rem, calc(100vw - 1rem));
+  width: min(16rem, calc(100vw - 1rem));
   max-height: min(80vh, 36rem);
   overflow: auto;
   margin: .25rem 0 0;

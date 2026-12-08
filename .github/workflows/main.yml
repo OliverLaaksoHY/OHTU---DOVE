@@ -28,7 +28,7 @@ jobs:
       - name: Run pytest with coverage
         run: |
           uv run coverage run -m pytest
-          uv run coverage report -m
+          uv run coverage report -m --fail-under=90
           uv run coverage html
 
       - name: Upload coverage report

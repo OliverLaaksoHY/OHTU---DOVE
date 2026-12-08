@@ -1,3 +1,9 @@
+# Sprint 3 retrospektiivi
+## Sprint 4 sprinttiin mukaan otettavat retrossa esiin tulleet asiat
+- Omat ikonit edit/delete ym. napeille ja hyperlinkit pois navigoinnista
+- DOI haku/crawlaus asiakkaan pyynnöstä
+- Bibtex export ominaisuus
+
 
 ## Mad
 -

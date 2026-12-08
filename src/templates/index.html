@@ -19,7 +19,11 @@
       <tbody>
         {% for reference in references %}
           <tr>
-            <td><a href="{{ reference.reference_url }}">{{ reference.title }}</a></td>
+            <td>
+              <a href="{{ reference.reference_url }}"
+                 title="{{ reference.title }}" aria-label="{{ reference.title }}"
+              >{{- reference.title[:50] }}{% if reference.title|length > 50 %}...{% endif %}</a>
+            </td>
             <td>{{ reference.author }}</td>
             <td>{{ reference.tag or '' }}</td>
             <td>{{ reference.year }}</td>

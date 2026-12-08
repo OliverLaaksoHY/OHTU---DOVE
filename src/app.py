@@ -7,6 +7,7 @@ from flask import abort, flash, jsonify, redirect, render_template, request
 import utils
 from bibtex import to_bibtex
 from config import app, test_env
+from doi_metadata import DOIError, fetch_doi_metadata
 from db_helper import reset_db
 from repositories.reference_repository import (
     REFERENCE_TYPES,
@@ -113,7 +114,11 @@ def _create_reference(reference_type):
         db_update_reference_tags(reference_id, tags, reference_type)
     except UserInputError as error:
         flash(str(error))
-        return redirect(f"/add_reference{_type_path(reference_type)}")
+        return render_template(
+            "add_reference.html",
+            reference_type=reference_type,
+            form_data={**data, "tags": request.form.get("tags", "")},
+        )
 
     return redirect("/")
 
@@ -256,7 +261,28 @@ def add_reference():
     reference_type = request.args.get("type", "book")
     if reference_type not in REFERENCE_TYPES:
         reference_type = "book"
-    return render_template("add_reference.html", reference_type=reference_type)
+    return render_template(
+        "add_reference.html",
+        reference_type=reference_type,
+        form_data={},
+    )
+
+@app.route("/search_doi", methods=["POST"])
+def search_doi():
+    """Fetch DOI metadata and show the populated add-reference form."""
+    doi = request.form.get("doi", "")
+    try:
+        form_data = fetch_doi_metadata(doi)
+    except DOIError as error:
+        flash(str(error))
+        return redirect("/add_reference")
+
+    reference_type = form_data.pop("reference_type")
+    return render_template(
+        "add_reference.html",
+        reference_type=reference_type,
+        form_data=form_data,
+    )
 
 @app.route("/add_reference/<reference_type>")
 def add_reference_type(reference_type):

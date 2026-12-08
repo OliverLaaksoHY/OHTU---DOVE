@@ -3,6 +3,7 @@
 import importlib
 import os
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 os.environ.setdefault("DATABASE_URL", "sqlite://")
@@ -40,3 +41,34 @@ class TestReferenceFilter(unittest.TestCase):
             None,
             ["science-fiction"],
         )
+
+    @patch("app.get_references")
+    @patch("app.get_tags", return_value=[])
+    def test_index_truncates_long_titles_without_losing_full_title(
+        self, _get_tags, get_references
+    ):
+        """Show up to 50 title characters in the list and retain the full title."""
+        long_title = "L" * 51
+        get_references.return_value = [
+            SimpleNamespace(
+                title=long_title,
+                reference_url="/reference/1",
+                author="Jane Doe",
+                tag="",
+                year=2024,
+            ),
+            SimpleNamespace(
+                title="S" * 50,
+                reference_url="/reference/2",
+                author="John Doe",
+                tag="",
+                year=2023,
+            ),
+        ]
+
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(f'title="{long_title}"'.encode(), response.data)
+        self.assertIn(f'{"L" * 50}...'.encode(), response.data)
+        self.assertNotIn(f'{"S" * 50}...'.encode(), response.data)

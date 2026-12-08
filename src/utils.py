@@ -13,7 +13,12 @@ def validate_text_entries(entries: list):
     for entry_name, entry_value in entries:
         if not entry_value:
             raise UserInputError(f"{entry_name} must be at least 1 letter")
-        if len(entry_value) > 50:
+        max_length = 100 if entry_name == "title" else 50
+        if len(entry_value) > max_length:
+            if entry_name == "title":
+                raise UserInputError(
+                    "title must be no longer than 100 characters"
+                )
             raise UserInputError(f"{entry_name} must be under 50 characters long")
 
 

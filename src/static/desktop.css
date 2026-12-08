@@ -117,7 +117,7 @@ figcaption {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(560px, 90%);
+  width: min(420px, 90%);
   height: auto;
 }
 
@@ -162,4 +162,84 @@ figcaption {
 
 .notepad-menu > span {
   padding: .15rem .65rem;
+}
+
+.trash-window {
+  position: absolute;
+  top: 7.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(28rem, calc(100% - 1rem));
+  padding: 3px;
+  border: 1px solid black;
+  background: silver;
+  box-shadow: inset 1px 1px white, inset -1px -1px gray, 2px 2px #555;
+}
+
+.trash-window .caption-box {
+  justify-self: start;
+  text-decoration: none;
+}
+
+.trash-path,
+.trash-files {
+  font: 1rem/1.35 "Courier New", monospace;
+}
+
+.trash-path {
+  margin: 0;
+  padding: .4rem .6rem;
+  font-weight: bold;
+}
+
+.trash-files {
+  box-sizing: border-box;
+  height: 22rem;
+  overflow-y: auto;
+  margin: 0 3px;
+  padding: .4rem .6rem;
+  list-style: none;
+  border: 2px solid;
+  border-color: #555 white white #555;
+  background: white;
+}
+
+.trash-files li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: .65rem;
+  padding: .15rem 0;
+}
+
+.trash-files li::before {
+  content: "";
+  box-sizing: border-box;
+  width: 12px;
+  height: 15px;
+  border: 1px solid #222;
+  background: linear-gradient(45deg, white 48%, #222 50%, silver 54%)
+              top right / 5px 5px no-repeat, white;
+  box-shadow: 1px 1px #999;
+}
+
+.trash-status {
+  margin: 4px 3px 1px;
+  padding: .2rem .45rem;
+  border: 1px solid;
+  border-color: gray white white gray;
+  font-weight: normal;
+}
+
+.trash-file-link {
+  justify-self: start;
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+}
+
+.trash-file-link:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: 2px;
 }

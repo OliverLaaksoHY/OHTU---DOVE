@@ -107,14 +107,37 @@
 
 .dove-search-form input {
   box-sizing: border-box;
-  width: clamp(6rem, 22vw, 14rem);
+  width: clamp(4rem, 19vw, 14rem);
   min-width: 0;
-  padding: .2rem .35rem;
+  padding: .2rem .25rem;
   font: inherit;
 }
 
 .dove-search-form button {
-  padding: .15rem .5rem;
+  padding: .15rem .15rem;
+}
+
+.doi-search-dialog {
+  box-sizing: border-box;
+  width: min(28rem, calc(100vw - 2rem));
+  border: 1px solid #444;
+  background: var(--silver);
+  color: inherit;
+  box-shadow: var(--raised), 2px 2px #444;
+}
+
+.doi-search-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.doi-search-dialog form {
+  display: grid;
+  gap: .5rem;
+}
+
+.doi-search-dialog h3 {
+  margin: 0;
+  font-size: 1rem;
 }
 
 .visually-hidden {
@@ -134,7 +157,7 @@
   top: anchor(bottom);
   right: anchor(right);
   box-sizing: border-box;
-  width: min(22rem, calc(100vw - 1rem));
+  width: min(16rem, calc(100vw - 1rem));
   max-height: min(80vh, 36rem);
   overflow: auto;
   margin: .25rem 0 0;
@@ -176,6 +199,11 @@
 
 .dove-filter-actions a {
   color: inherit;
+}
+
+[popovertarget="reference-filter"] {
+  anchor-name: --reference-filter-button;
+  margin-left: auto;
 }
 
 .dove-menu {
@@ -230,18 +258,31 @@
 
 .reference-list table {
   width: 100%;
+  table-layout: fixed;
   border-spacing: 0;
   text-align: left;
+}
+
+.reference-list th:nth-child(1) {
+  width: 35%;
+}
+
+.reference-list th:nth-child(2) {
+  width: 25%;
+}
+
+.reference-list th:nth-child(3) {
+  width: 28%;
+}
+
+.reference-list th:nth-child(4) {
+  width: 12%;
 }
 
 .reference-list th,
 .reference-list td {
   padding: .3rem clamp(.3rem, 1vw, .75rem);
   overflow-wrap: anywhere;
-}
-
-.reference-list th:last-child {
-  width: 5ch;
 }
 
 .reference-list td a {
@@ -289,8 +330,8 @@
   border-bottom: 1px solid #555;
 }
 
-.dove-toolbar a,
-.dove-toolbar button {
+.dove-toolbar > a,
+.dove-toolbar > button {
   display: grid;
   place-items: center;
   box-sizing: border-box;

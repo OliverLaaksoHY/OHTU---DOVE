@@ -20,6 +20,14 @@ Open Add Reference Page
     Click  .dove-actions >> text=Add reference
     Add Reference Page Should Be Open
 
+Search DOI Dialog Submits Identifier
+    Go To Add Reference Page
+    Click    id=search-doi-button
+    Wait For Elements State    id=doi-search-dialog    visible
+    Fill Text    id=doi-input    not-a-doi
+    Click    css=#doi-search-dialog button[type="submit"]
+    Get Text    css=.info    ==    Enter a valid DOI identifier.
+
 Open File Menu From Library And Reference Details
     Create Reference    Dune    Frank Herbert    1965
     Go To    ${HOME_URL}
@@ -344,7 +352,7 @@ Search Results Are Ranked By Relevance
     Open DOVE From Desktop
     Get Element Count    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    ==    1
     Get Text    iframe[name="dove-content"] >>> css=form.dove-search-form button    ==    Search
-    Get Element Count    iframe[name="dove-content"] >>> css=form.dove-search-form + button[popovertarget="reference-filter"]    ==    1
+    Get Element Count    iframe[name="dove-content"] >>> css=.dove-toolbar > form.dove-search-form    ==    1
     Fill Text    iframe[name="dove-content"] >>> css=form.dove-search-form input[type="search"]    NEEDLE
     Click    iframe[name="dove-content"] >>> css=form.dove-search-form button
     Get Element Count    iframe[name="dove-content"] >>> css=tbody tr    ==    5

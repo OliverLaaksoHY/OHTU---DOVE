@@ -199,6 +199,10 @@ def index():
     """Render references matching the selected year and tag filters."""
     from_year = request.args.get("from_year", "").strip()
     to_year = request.args.get("to_year", "").strip()
+    sort_by = request.args.get("sort", "").strip()
+    sort_order = request.args.get("order", "asc").strip().lower()
+    if sort_by not in ("", "title", "author", "tag", "year"):
+        abort(400, description="Unknown sort field.")
     try:
         if from_year:
             utils.validate_year_entry(from_year)
@@ -228,6 +232,8 @@ def index():
         )
     else:
         references = get_references()
+    for reference in references:
+        reference.bibtex = to_bibtex(reference)
     return render_template(
         "index.html",
         references=references,
@@ -235,6 +241,8 @@ def index():
         selected_tags=selected_tags,
         from_year=from_year,
         to_year=to_year,
+        sort_by=sort_by,
+        sort_order=sort_order,
         has_active_filters=bool(from_year or to_year or selected_tags),
     )
 

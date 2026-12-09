@@ -219,6 +219,8 @@
 .dove-actions {
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: .5rem;
 }
 
 .dove-actions a,

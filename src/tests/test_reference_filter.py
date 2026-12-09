@@ -5,6 +5,8 @@ import os
 import unittest
 from unittest.mock import patch
 
+from entities.book_reference import Reference
+
 os.environ.setdefault("DATABASE_URL", "sqlite://")
 
 app_module = importlib.import_module("app")
@@ -40,3 +42,37 @@ class TestReferenceFilter(unittest.TestCase):
             None,
             ["science-fiction"],
         )
+
+    @patch("app.filter_references")
+    @patch("app.get_tags", return_value=["science-fiction", "fantasy"])
+    def test_index_exports_bibtex_for_filtered_references(
+        self, _get_tags, filter_references
+    ):
+        """The BibTeX copy button only exports references matching the tags."""
+        filter_references.return_value = [
+            Reference(1, "Dune", "Frank Herbert", 1965),
+        ]
+
+        response = self.client.get("/?tags=science-fiction")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'class="copy-bibtex"', response.data)
+        self.assertIn(b"@book{herbert1965", response.data)
+        self.assertNotIn(b"tolkien1937", response.data)
+
+    @patch("app.get_references")
+    @patch("app.get_tags", return_value=[])
+    def test_index_exports_all_bibtex_without_filters(
+        self, _get_tags, get_references
+    ):
+        """Without filters the copy button exports every reference."""
+        get_references.return_value = [
+            Reference(1, "Dune", "Frank Herbert", 1965),
+            Reference(2, "The Hobbit", "J. R. R. Tolkien", 1937),
+        ]
+
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"@book{herbert1965", response.data)
+        self.assertIn(b"@book{tolkien1937", response.data)

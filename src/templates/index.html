@@ -4,14 +4,18 @@
 {% block title %}DOVE --- Lähdeviitteiden hallintajärjestelmä{% endblock %}
 
 {% block content %}
+  {% if sort_by %}
+    {% set references = references|sort(attribute=sort_by, reverse=sort_order == 'desc') %}
+  {% endif %}
+  {% set bibtex_export = references|map(attribute='bibtex')|join('\n') %}
   <div class="reference-list">
     <table aria-label="Lähdeviitteet">
       <thead>
         <tr>
-          <th scope="col">Teos</th>
-          <th scope="col">Tekijä</th>
-          <th scope="col">Tagit</th>
-          <th scope="col">Vuosi</th>
+          <th scope="col"><a href="{{ url_for('index', sort='title', order='desc' if sort_by == 'title' and sort_order == 'asc' else 'asc') }}">Teos</a></th>
+          <th scope="col"><a href="{{ url_for('index', sort='author', order='desc' if sort_by == 'author' and sort_order == 'asc' else 'asc') }}">Tekijä</a></th>
+          <th scope="col"><a href="{{ url_for('index', sort='tag', order='desc' if sort_by == 'tag' and sort_order == 'asc' else 'asc') }}">Tagit</a></th>
+          <th scope="col"><a href="{{ url_for('index', sort='year', order='desc' if sort_by == 'year' and sort_order == 'asc' else 'asc') }}">Vuosi</a></th>
         </tr>
       </thead>
       <tbody>
@@ -38,5 +42,10 @@
   </div>
   <footer class="dove-actions">
     <a href="{{ url_for('add_reference') }}">Uusi viite</a>
+    {% if references %}
+      <button type="button" class="copy-bibtex" data-bibtex-target="bibtex-export"
+              onclick="navigator.clipboard.writeText(document.getElementById(this.dataset.bibtexTarget).value); this.textContent = 'Kopioitu!';">Kopioi BibTeX</button>
+      <input type="hidden" id="bibtex-export" value="{{ bibtex_export }}">
+    {% endif %}
   </footer>
 {% endblock %}

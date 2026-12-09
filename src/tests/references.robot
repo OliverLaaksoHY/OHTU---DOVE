@@ -159,6 +159,18 @@ Filter References By Tag
     Get Element Count    iframe[name="dove-content"] >>> css=tbody a[href^="/reference/"]    ==    1
     Get Text    iframe[name="dove-content"] >>> css=tbody    *=    Dune
 
+Copy Bibtex For Filtered References
+    Create Reference    Dune    Frank Herbert    1965    science-fiction
+    Create Reference    The Hobbit    J. R. R. Tolkien    1937
+    Open DOVE From Desktop
+    Click    iframe[name="dove-content"] >>> text=Suodatus
+    Check Checkbox    iframe[name="dove-content"] >>> css=input[name="tags"][value="science-fiction"]
+    Click    iframe[name="dove-content"] >>> text=Käytä suodattimia
+    Get Element Count    iframe[name="dove-content"] >>> css=button.copy-bibtex    ==    1
+    ${bibtex}=    Evaluate JavaScript    iframe[name="dove-content"] >>> id=bibtex-export    (element) => element.value
+    Should Contain    ${bibtex}    @book{herbert1965
+    Should Not Contain    ${bibtex}    tolkien1937
+
 Filter References By Tag Across Reference Types
     Create Reference    Dune    Frank Herbert    1965    shared-tag
     Go To Add Reference Page
@@ -276,6 +288,24 @@ View Article Bibtex
     Click  text=View BibTeX
     Get Text  body  *=  @article
     Get Text  body  *=  journal = {A Journal}
+
+Sort References By Author
+    Create Reference    The Hobbit    J. R. R. Tolkien    1937
+    Create Reference    Dune    Frank Herbert    1965
+    Go To    ${HOME_URL}
+    Click    text=Tekijä
+    Get Text    css=tbody tr:nth-child(1) td:nth-child(2)    ==    Frank Herbert
+    Click    text=Tekijä
+    Get Text    css=tbody tr:nth-child(1) td:nth-child(2)    ==    J. R. R. Tolkien
+
+Sort References By Year
+    Create Reference    The Hobbit    J. R. R. Tolkien    1937
+    Create Reference    Dune    Frank Herbert    1965
+    Go To    ${HOME_URL}
+    Click    text=Vuosi
+    Get Text    css=tbody tr:nth-child(1) td:nth-child(4)    ==    1937
+    Click    text=Vuosi
+    Get Text    css=tbody tr:nth-child(1) td:nth-child(4)    ==    1965
 
 *** Keywords ***
 Open DOVE From Desktop

@@ -6,14 +6,18 @@
   {% include "toolbar.html" %}
 {% endblock %}
 {% block content %}
+  {% if sort_by %}
+    {% set references = references|sort(attribute=sort_by, reverse=sort_order == 'desc') %}
+  {% endif %}
+  {% set bibtex_export = references|map(attribute='bibtex')|join('\n') %}
   <div class="reference-list">
     <table aria-label="Lähdeviitteet">
       <thead>
         <tr>
-          <th scope="col">Title</th>
-          <th scope="col">Author</th>
-          <th scope="col">Tags</th>
-          <th scope="col">Year</th>
+          <th scope="col"><a href="{{ url_for('index', sort='title', order='desc' if sort_by == 'title' and sort_order == 'asc' else 'asc') }}">Title</a></th>
+          <th scope="col"><a href="{{ url_for('index', sort='author', order='desc' if sort_by == 'author' and sort_order == 'asc' else 'asc') }}">Author</a></th>
+          <th scope="col"><a href="{{ url_for('index', sort='tag', order='desc' if sort_by == 'tag' and sort_order == 'asc' else 'asc') }}">Tags</a></th>
+          <th scope="col"><a href="{{ url_for('index', sort='year', order='desc' if sort_by == 'year' and sort_order == 'asc' else 'asc') }}">Year</a></th>
         </tr>
       </thead>
       <tbody>
@@ -44,5 +48,10 @@
   </div>
   <footer class="dove-actions">
     <a href="{{ url_for('add_reference') }}">Add reference</a>
+    {% if references %}
+      <button type="button" class="copy-bibtex" data-bibtex-target="bibtex-export"
+              onclick="navigator.clipboard.writeText(document.getElementById(this.dataset.bibtexTarget).value); this.textContent = 'Copied!';">Copy BibTeX</button>
+      <input type="hidden" id="bibtex-export" value="{{ bibtex_export }}">
+    {% endif %}
   </footer>
 {% endblock %}

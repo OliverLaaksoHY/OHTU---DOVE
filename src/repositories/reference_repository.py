@@ -148,6 +148,51 @@ def filter_references(from_year=None, to_year=None, tags=None):
     return references
 
 
+def search_references(query, from_year=None, to_year=None, tags=None):
+    """Search literal text across reference fields and rank the matches."""
+    references = (
+        filter_references(from_year, to_year, tags)
+        if from_year is not None or to_year is not None or tags
+        else get_references()
+    )
+    search_text = query.casefold()
+    ranked_references = []
+
+    for reference in references:
+        config = REFERENCE_TYPES[reference.reference_type]
+        searchable_values = [
+            getattr(reference, field, None) for field in config["fields"]
+        ]
+        searchable_values.extend(reference.tags)
+        if not any(
+            value is not None and search_text in str(value).casefold()
+            for value in searchable_values
+        ):
+            continue
+
+        title = reference.title.casefold()
+        author = reference.author.casefold()
+        if title == search_text:
+            relevance = 0
+        elif title.startswith(search_text):
+            relevance = 1
+        elif search_text in title:
+            relevance = 2
+        elif search_text in author:
+            relevance = 3
+        else:
+            relevance = 4
+        ranked_references.append((relevance, reference))
+
+    return [
+        reference
+        for _, reference in sorted(
+            ranked_references,
+            key=lambda match: match[0],
+        )
+    ]
+
+
 def db_create_reference(data, reference_type="book"):
     """Insert a reference of the given type and return its ID."""
     config = REFERENCE_TYPES[reference_type]

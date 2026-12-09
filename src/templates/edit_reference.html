@@ -1,7 +1,9 @@
 {% extends "layout.html" %}
 
 {% block title %}Edit Reference{% endblock %}
-
+{% block toolbar %}
+  {% include "toolbar.html" %}
+{% endblock %}
 {% block content %}
 <h2>Edit Reference</h2>
 
@@ -10,7 +12,7 @@
     <input type="hidden" name="reference_type" value="{{ reference_type }}">
   <p>
     <label for="title">Title:</label> <br />
-    <input type="text" name="title" id="title" value="{{ reference.title }}" maxlength="50" required>
+    <input type="text" name="title" id="title" value="{{ reference.title }}" maxlength="100" required>
   </p>
   
   <p>
@@ -51,7 +53,7 @@
   </p>
   
   <p>
-    <label for="tags">Tagit (erottele pilkuilla):</label> <br/>
+    <label for="tags">Tags (comma-separated):</label> <br/>
     <input type="text" name="tags" id="tags" value="{{ tags|join(', ') }}"/>
   </p>
 

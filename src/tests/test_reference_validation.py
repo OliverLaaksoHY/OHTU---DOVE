@@ -25,3 +25,12 @@ class TestReferenceValidation(unittest.TestCase):
         for year in ("1000", "2999"):
             with self.subTest(year=year):
                 validate_year_entry(year)
+
+    def test_validates_text_length_limits_by_field(self):
+        """Allow longer titles while enforcing each field's maximum length."""
+        validate_text_entries([("title", "T" * 100), ("author", "A" * 50)])
+
+        for field, value in (("title", "T" * 101), ("author", "A" * 51)):
+            with self.subTest(field=field):
+                with self.assertRaises(UserInputError):
+                    validate_text_entries([(field, value)])

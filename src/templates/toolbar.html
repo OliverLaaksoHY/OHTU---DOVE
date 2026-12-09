@@ -1,0 +1,37 @@
+{% macro tool(label, icon, href=none) %}
+  {% set image_url = url_for('static', filename='icons/' ~ icon) %}
+  {% if href %}
+    <a href="{{ href }}" aria-label="{{ label }}" title="{{ label }}">
+      <img src="{{ image_url }}" alt="">
+    </a>
+  {% else %}
+    <button type="button" disabled aria-label="{{ label }}" title="{{ label }}">
+      <img src="{{ image_url }}" alt="">
+    </button>
+  {% endif %}
+{% endmacro %}
+
+<nav class="dove-toolbar" aria-label="Reference actions">
+  {{ tool('Add reference', 'add.svg', url_for('add_reference')) }}
+  {{ tool('Edit reference', 'edit.svg', reference.edit_url if reference is defined else none) }}
+  {{ tool('View BibTeX', 'bibtex.svg', reference.bibtex_url if reference is defined else none) }}
+  {{ tool('Delete', 'trash-empty.svg', reference.delete_url if reference is defined else none) }}
+  {% if request.endpoint == "index" %}
+  <form class="dove-search-form" method="get"
+        action="{{ url_for('index') }}" role="search">
+    <label class="visually-hidden" for="reference-search">Search references</label>
+      <input type="search" id="reference-search" name="search"
+             value="{{ search_query }}" placeholder="Search references">
+       {% if from_year %}
+        <input type="hidden" name="from_year" value="{{ from_year }}">
+          {% endif %}
+          {% if to_year %}
+          <input type="hidden" name="to_year" value="{{ to_year }}">
+          {% endif %}
+          {% for tag in selected_tags %}
+          <input type="hidden" name="tags" value="{{ tag }}">
+        {% endfor %}
+        <button type="submit">Search</button>
+    </form>
+    {% endif %}
+</nav>

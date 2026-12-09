@@ -3,6 +3,10 @@
 
 {% block title %} {{ reference.title }} {% endblock %}
 
+{% block toolbar %}
+  {% include "toolbar.html" %}
+{% endblock %}
+
 {% block content %}
     <h2>BibTeX</h2>
     <button type="button" data-bibtex="{{ bibtex_json }}" onclick="navigator.clipboard.writeText(JSON.parse(this.dataset.bibtex))">Copy</button>

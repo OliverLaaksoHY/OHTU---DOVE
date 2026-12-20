@@ -58,5 +58,5 @@ bash run_robot_tests.sh
 
 # Project Report
 The final project report is available here:
-[](ohtu_raportti.pdf)
+[ohtu_raportti](ohtu_raportti.pdf)
 

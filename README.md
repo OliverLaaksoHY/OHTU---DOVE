@@ -54,3 +54,9 @@ Use browser to view http://127.0.0.1:5001/desktop
 uv run rfbrowser install chromium
 bash run_robot_tests.sh
 ````
+
+
+# Project Report
+The final project report is available here:
+[](ohtu_raportti.pdf)
+
